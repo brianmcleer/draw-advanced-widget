@@ -2,11 +2,26 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 4.9.1 (2026-11-30)
+
+From Jeffrey Thompson's review of 4.9.0.
+
+- Fixed: "Set as Near Me location" opened a browser alert. It now shows a short notice in the widget.
+- Added: a **Set as Near Me location** button on the Draw tab, next to the Mailing Labels and Identify By Query buttons. It sends the drawing being edited, or the selected drawing(s), or all drawings. The button on each drawing in My Drawings stays.
+- Settings: the Near Me option moved from My Drawings to **Integrations**, with the other widget connections. Same config key (`enableMyDrawingsNearMe`), still on unless turned off, so saved apps are not affected.
+- Near Me now follows edits made on either tab. Before, it only followed while My Drawings was open.
+- Fixed: color pickers that stopped responding after several color changes. Esri's Standard Colors end with a "no color" swatch. Clicking it set the picker's opacity to 0, and every pick after that from the color square, hue slider or hex box stayed invisible until a solid Standard Color was clicked. The text, halo, measurement, buffer and grid pickers no longer show that swatch. The text background pickers keep it, since "no background" is a real choice, and now close when it is picked so the next pick starts solid.
+- Color pickers: a see-through color now shows an empty swatch on the button. In 4.9.0 the My Drawings text editor showed yellow there when the text had no background.
+- Settings: cleaned up Measurement Units. The Default Linear Unit and Default Area Units labels now sit above their dropdowns, so long unit names no longer squeeze the label off the panel. Removed the superscript note; superscripts display correctly in the builder now.
+- Internal: the Near Me code moved to `src/runtime/lib/nearMe.ts` so both buttons share it.
+
 ## 4.9.0 (2026-11-25)
 
 - Added: **Snapping tolerance**. A slider under Enable Snapping sets how close the pointer has to be, in screen pixels, before it snaps (1 to 50). It applies right away, to feature snapping and to the triangle and curve tools, and is remembered in the browser with the other snapping choices.
 - Settings: a **Default snapping tolerance (pixels)** box under Snapping sets the starting value. Undefined means 15, the fixed value used before, so existing apps behave the same.
-- Fixed: the text background color picker did nothing until a Standard Color was picked. The picker keeps the opacity of the color it opens with, and "no background" is fully see-through, so every pick from the color square stayed invisible. It now opens on a solid color. The "no background" X icon also comes back when the opacity is set to 0.
+- Fixed: "When first selecting a Background Color, you must first change to one of the Standard Colors" (a known issue since the first release). The color picker keeps the opacity of the color it opens with, and "no background" is fully see-through, so every pick from the color square stayed invisible until a Standard Color (always solid) was picked. The picker now opens on a solid color. Fixed in both places: the Text tool and the text editor in My Drawings.
+- The same guard is on every color picker in the widget (text, halo, background, measurement text and halo, buffer fill and outline, grid, and the default buffer color in settings), so dragging opacity to 0 can no longer leave a picker stuck. Shared code: `src/runtime/lib/pickerColor.ts`.
+- The "no background" X icon comes back when the background opacity is set to 0.
 - Custom grid color now starts on blue instead of black, so the hue slider works right away. The hue slider cannot move black, white or gray in any color picker; use the color square for those.
 - Help guide: a line on the new slider. New strings are English only until the next exb-i18n-kit sync.
 

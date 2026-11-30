@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "El controlador widget / barra lateral que contiene el widget Mailing Labels. Esto asegura que el panel del controlador se abra antes de enviar geometría.",
         settingNoWidgetSelectedClickScanApp: "No hay widget seleccionado. Haga clic en \"Scan App\" para detectar widgets, o introduzca el ID de widget manualmente.",
         settingIdentifyByQuery: "Identificar por consulta",
+        settingNearMe: "Cerca de mí",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Mostrar un botón que envía geometría de dibujo al widget de identificación por consulta para identificación de características. El widget de identificación por consulta también debe tener habilitado su integración de Widget de dibujo.",
         settingWidgetIdIdentifyWidgetId: "Widget ID: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "El controlador widget / barra lateral que contiene el widget de identificación por consulta. Esto asegura que el panel del controlador se abra antes de enviar geometría.",

@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "El controlador d' estri / barra lateral que conté l' estri de etiquetes de correu. Això assegura que el plafó de controlador s' obre abans d' enviar la geometria.",
         settingNoWidgetSelectedClickScanApp: "No s' ha seleccionat cap estri. Cliqueu \"Scan App\" per a detectar estris, o introduïu manualment l' ID de l' estri.",
         settingIdentifyByQuery: "Identifica per consulta",
+        settingNearMe: "A prop meu",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Mostra un botó que envia la geometria a l' estri de consulta per a la identificació de les funcionalitats. La Identifica per l' estri de consulta també ha de tenir habilitat la seva integració de l' estri.",
         settingWidgetIdIdentifyWidgetId: "ID de l' estri: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "El controlador d' estri / barra lateral que conté l' estri Identificació per l' estri de consulta. Això assegura que el plafó de controlador s' obre abans d' enviar la geometria.",

@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "위젯 컨트롤러 / 사이드바는 Mailing Labels 위젯을 포함합니다. 이 컨트롤러 패널은 기하학을 보내기 전에 열립니다.",
         settingNoWidgetSelectedClickScanApp: "선택된 위젯 없음. 위젯을 감지하려면 \"Scan App\"을 클릭하거나 위젯 ID를 수동으로 입력하십시오.",
         settingIdentifyByQuery: "Query로 식별",
+        settingNearMe: "내 주변",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "기능 식별을위한 Query 위젯에 의해 식별에 그림 기하학을 보내는 버튼을 표시합니다. Query 위젯에 의해 식별은 Draw Widget 통합 활성화해야합니다.",
         settingWidgetIdIdentifyWidgetId: "위젯 ID: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "위젯 컨트롤러 / sidebar Query 위젯에 의해 식별. 이 컨트롤러 패널은 기하학을 보내기 전에 열립니다.",

@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "Vidina kontroller / külgriba, mis sisaldab meilimärgiste vidinat. See tagab kontrolleri paneeli avamise enne geomeetria saatmist.",
         settingNoWidgetSelectedClickScanApp: "Vidinat pole valitud. Vidinate tuvastamiseks klõpsa \"Skaneeri rakendust\" või sisesta vidina ID käsitsi.",
         settingIdentifyByQuery: "Identifitseerimine päringu järgi",
+        settingNearMe: "Minu lähedal",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Nuppu, mis saadab joonise geomeetria tunnuse tuvastamiseks nupule Identifitseeri päringu järgi. Vidinal Identify by Query peab samuti olema lubatud joonistada vidinat.",
         settingWidgetIdIdentifyWidgetId: "Vidina ID: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "Vidina kontroller / külgriba, mis sisaldab vidinat Identifitseeri päringu järgi. See tagab kontrolleri paneeli avamise enne geomeetria saatmist.",

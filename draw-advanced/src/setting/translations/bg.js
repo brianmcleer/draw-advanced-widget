@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "джаджа контролер / странична лента, която съдържа Mailing етикети джаджа. Това осигурява отваряне на контролерния панел преди изпращане на геометрията.",
         settingNoWidgetSelectedClickScanApp: "Няма избран джаджа. Щракнете върху \"Scan App\" за откриване на джаджи, или въведете джаджата ID ръчно.",
         settingIdentifyByQuery: "Идентифициране по запитване",
+        settingNearMe: "Близо до мен",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Показване на бутон, който изпраща чертеж геометрия на Идентифициране от Query джаджа за идентификация на функция. Идентифицирането по Query джаджа също трябва да има своя Draw Widget интеграция активиран.",
         settingWidgetIdIdentifyWidgetId: "ID на джаджата: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "джаджа контролер / странична лента, която съдържа идентификация от Query джаджа. Това осигурява отваряне на контролерния панел преди изпращане на геометрията.",

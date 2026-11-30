@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "Widget regulátor / postranný panel, ktorý obsahuje Mailing značky widget. To zabezpečí, že panel regulátora sa otvorí pred odoslaním geometrie.",
         settingNoWidgetSelectedClickScanApp: "Žiadny widget vybraný. Kliknite na \"Scan App\" pre detekciu widgety, alebo zadajte widget ID ručne.",
         settingIdentifyByQuery: "Identifikovať podľa otázky",
+        settingNearMe: "Blízko mňa",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Zobraziť tlačidlo, ktoré odošle geometriu výkresu na identifikačný prvok Query pre identifikáciu funkcií. Identifikovať podľa otázky widget musí mať tiež jeho Draw Widget integrácie povolené.",
         settingWidgetIdIdentifyWidgetId: "ID prvku: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "Widget regulátor / postranný panel, ktorý obsahuje Identifikovať podľa otázky widget. To zabezpečí, že panel regulátora sa otvorí pred odoslaním geometrie.",

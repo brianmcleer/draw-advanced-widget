@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "De widget controller / zijbalk die de Mailing Labels widget bevat. Dit zorgt ervoor dat het controllerpaneel opent voordat de geometrie wordt verzonden.",
         settingNoWidgetSelectedClickScanApp: "Geen widget geselecteerd. Klik op \"Scan App\" om widgets te detecteren, of voer het widget-ID handmatig in.",
         settingIdentifyByQuery: "Identificeer op zoekopdracht",
+        settingNearMe: "Bij mij in de buurt",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Toon een knop die tekeninggeometrie stuurt naar de Identification By Quedget voor functie-identificatie. De Identification By Query-widget moet ook de Draw Widget-integratie ingeschakeld hebben.",
         settingWidgetIdIdentifyWidgetId: "Widget-ID: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "De widget controller / zijbalk die de Identification By Query widget bevat. Dit zorgt ervoor dat het controllerpaneel opent voordat de geometrie wordt verzonden.",

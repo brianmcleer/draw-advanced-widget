@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "Widget ohjain / sivupalkki, joka sisältää postitusmerkit widget. Tämä varmistaa ohjauspaneelin avautumisen ennen geometrian lähettämistä.",
         settingNoWidgetSelectedClickScanApp: "Sovellusta ei ole valittu. Napsauta \"Skan App\" havaita widgetit, tai anna widget ID manuaalisesti.",
         settingIdentifyByQuery: "Tunnista kyselyn perusteella",
+        settingNearMe: "Lähelläni",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Näytä painike, joka lähettää piirrosgeometrian Tunnista kyselyn widget ominaisuus tunnistus. Tunnista kyselyn widget on myös sen Draw Widget integrointi käytössä.",
         settingWidgetIdIdentifyWidgetId: "Widget ID: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "Widget ohjain / sivupalkki, joka sisältää Tunnista Query widget. Tämä varmistaa ohjauspaneelin avautumisen ennen geometrian lähettämistä.",

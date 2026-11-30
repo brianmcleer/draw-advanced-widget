@@ -77,7 +77,7 @@ The GitHub repo carries `src/exb-editor-shims.d.ts` and `src/declarations.d.ts`.
 - **Organization:** individual and bulk selection, manual and attribute-based sorting, name filtering, collapse/expand, zoom-all and zoom-to, and move up/down to control draw order.
 - **Editing:** inline rename, symbol and text styling, copy/duplicate, lock to prevent edits, notes and labeling, and per-drawing visibility and measurement toggles.
 - **Operations:** undo/redo, bulk delete with confirmation, Delete All, and copy/paste of features from map layers.
-- **Near Me location:** use any drawing as the location for Esri's Near Me widget. Pick "Set as Near Me location" on the drawing and Near Me buffers and searches around it.
+- **Near Me location:** use any drawing as the location for Esri's Near Me widget. Pick "Set as Near Me location" on the Draw tab or on a drawing in My Drawings, and Near Me buffers and searches around it.
 
 ### Integration
 - Send a drawn geometry to the Mailing Labels widget as a selection.
@@ -134,6 +134,8 @@ Please report bugs, ideas, and questions on the [Esri Community blog post](https
 ---
 
 ## Changelog
+
+- 2026-11-30 v4.9.1: Near Me fixes from review. No more browser alert, a "Set as Near Me location" button on the Draw tab with the other integration buttons, and the setting moved to Integrations.
 
 - 2026-11-25 v4.9.0: Snapping tolerance. A slider under Enable Snapping sets how many pixels away the pointer can be and still snap, and a new setting sets the default. Requested by Jeffrey Thompson.
 

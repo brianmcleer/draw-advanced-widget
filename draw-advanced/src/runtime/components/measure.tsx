@@ -1,6 +1,7 @@
 ﻿import { React } from 'jimu-core'
 import { CollapsableCheckbox, Checkbox, Label, Select, Option, Alert, NumericInput, Button, TextInput, Slider, Switch, AdvancedButtonGroup, ButtonGroup, Dropdown, DropdownButton, DropdownMenu, DropdownItem } from 'jimu-ui'
 import { ColorPicker } from 'jimu-ui/basic/color-picker'
+import { pickerStartColor, SOLID_PRESET_COLORS } from '../lib/pickerColor'
 import { TrashOutlined } from 'jimu-icons/outlined/editor/trash'
 import { EditOutlined } from 'jimu-icons/outlined/editor/edit'
 import Graphic from "esri/Graphic";
@@ -5083,7 +5084,8 @@ const Measure = forwardRef<MeasureRef, MeasureProps>((props, ref) => {
 											{props.nls('textStyleColor')}
 										</Label>
 										<ColorPicker
-											color={measurementFontColor}
+											presetColors={SOLID_PRESET_COLORS}
+											color={pickerStartColor(measurementFontColor, 'rgba(0,0,0,1)')}
 											onChange={updateMeasurementFontColor}
 											width={24}
 											height={24}
@@ -5188,7 +5190,8 @@ const Measure = forwardRef<MeasureRef, MeasureProps>((props, ref) => {
 											{props.nls('textStyleColor')}
 										</Label>
 										<ColorPicker
-											color={measurementHaloColor}
+											presetColors={SOLID_PRESET_COLORS}
+											color={pickerStartColor(measurementHaloColor, 'rgba(255,255,255,1)')}
 											onChange={(color) => updateMeasurementHalo(true, color)}
 											width={24}
 											height={24}

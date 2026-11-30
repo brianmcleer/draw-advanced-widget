@@ -24,6 +24,8 @@ import SketchViewModel from 'esri/widgets/Sketch/SketchViewModel';
 import { SymbolSelector, JimuSymbolType } from 'jimu-ui/advanced/map';
 import { InputUnit } from 'jimu-ui/advanced/style-setting-components';
 import { ColorPicker } from 'jimu-ui/basic/color-picker';
+import { isClearColor, pickerStartColor, SOLID_PRESET_COLORS } from './lib/pickerColor';
+import { appHasNearMe, canBeNearMeLocation, sendToNearMe, refreshNearMeAfterEdit } from './lib/nearMe';
 import Color from 'esri/Color';
 import GraphicsLayer from 'esri/layers/GraphicsLayer';
 import Graphic from 'esri/Graphic';
@@ -2007,21 +2009,104 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 			merge: on('enableMyDrawings') && on('enableMyDrawingsMerge'),
 			duplicate: on('enableMyDrawings') && on('enableMyDrawingsDuplicate'),
 			zoomTo: on('enableMyDrawings') && on('enableMyDrawingsZoomTo'),
-			nearMe: on('enableMyDrawings') && on('enableMyDrawingsNearMe') && this.appHasNearMeWidget()
+			nearMe: on('enableMyDrawingsNearMe') && this.appHasNearMeWidget()
 		};
 	};
 
-	// True when the app has a Near Me widget. Same test My Drawings uses to show its Near Me button.
-	private appHasNearMeWidget = (): boolean => {
-		try {
-			const widgets = getAppStore().getState()?.appConfig?.widgets || {};
-			return Object.keys(widgets).some((id) => {
-				const w = widgets[id];
-				return !!w && (w.manifest?.name === 'near-me' || String(w.uri || '').indexOf('/near-me/') >= 0);
-			});
-		} catch (_) {
-			return false;
+	// ============================================================================
+	// Near Me: use a drawing as the search location (sending is in lib/nearMe)
+	// ============================================================================
+
+	// True when the app has a Near Me widget.
+	private appHasNearMeWidget = (): boolean => appHasNearMe();
+
+	// True when the Near Me buttons are offered: the setting is on and the app has a Near Me widget.
+	private nearMeEnabled = (): boolean =>
+		this.props.config.enableMyDrawingsNearMe !== false && appHasNearMe();
+
+	// Drawings that can be a location (text labels cannot).
+	private getNearMeDrawings = (): any[] => this.getMainDrawings().filter(g => canBeNearMeLocation(g));
+
+	// Picks what the Draw tab button sends, the same way the other integration buttons do:
+	// the drawing being edited, else the selected drawing(s), else all drawings.
+	// graphic is set only when the geometry is that one drawing's own shape, so edits can be followed.
+	private resolveNearMeTarget = async (): Promise<{ geometry: any, label: string, graphic: any } | null> => {
+		const mainDrawings = this.getMainDrawings();
+		const one = (g: any, fallbackLabel: string) => {
+			if (!canBeNearMeLocation(g)) return null;
+			const geometry = this.resolveGeometryForMailingLabels(g);
+			if (!geometry) return null;
+			return { geometry, label: g.attributes?.name || fallbackLabel, graphic: this.hasActiveBuffer(g) ? null : g };
+		};
+		const many = async (list: any[]) => {
+			const geoms = list.map(g => this.resolveGeometryForMailingLabels(g)).filter(Boolean) as any[];
+			if (geoms.length === 0) return null;
+			const geometry = await this.combineGeometries(geoms);
+			return geometry ? { geometry, label: this.nls('widgetNearMeCountDrawings', { count: geoms.length }), graphic: null as any } : null;
+		};
+
+		const sketchGraphic = this.sketchViewModel?.updateGraphics?.getItemAt(0);
+		if (sketchGraphic?.geometry) {
+			const target = one(sketchGraphic, this.nls('drawingsNearMeDataSource'));
+			if (target) return target;
 		}
+		if (this.state.selectedGraphicIndex != null) {
+			const g = mainDrawings[this.state.selectedGraphicIndex];
+			const target = g ? one(g, this.nls('drawingIndex', { index: this.state.selectedGraphicIndex + 1 })) : null;
+			if (target) return target;
+		}
+		if (this.state.selectedGraphics?.size > 0) {
+			const selected: any[] = [];
+			this.state.selectedGraphics.forEach(idx => {
+				const g = mainDrawings[idx];
+				if (g && canBeNearMeLocation(g)) selected.push(g);
+			});
+			if (selected.length === 1) {
+				const target = one(selected[0], this.nls('drawingsNearMeDataSource'));
+				if (target) return target;
+			} else if (selected.length > 1) {
+				return many(selected);
+			}
+		}
+		const all = this.getNearMeDrawings();
+		if (all.length === 1) return one(all[0], this.nls('drawingIndex', { index: 1 }));
+		return all.length > 1 ? many(all) : null;
+	};
+
+	// The "Set as Near Me location" button on the Draw tab.
+	private sendToNearMeFromDrawTab = async () => {
+		this.beacon?.action('export', 'near-me');
+		try {
+			const target = await this.resolveNearMeTarget();
+			if (!target) {
+				this.showCopyPasteToast(this.nls('drawingsNearMeFailed'), 'error');
+				return;
+			}
+			const result = await sendToNearMe(this.props.id, target.geometry, target.label, this.nls('drawingsNearMeDataSource'), target.graphic);
+			if (result === 'not-ready') {
+				this.showCopyPasteToast(this.nls('drawingsNearMeNotReady'), 'info');
+				return;
+			}
+			this.showCopyPasteToast(this.nls('drawingsNearMeSent', { name: target.label }), 'success');
+		} catch (err) {
+			this.beacon?.error(err, 'export');
+			console.error('Error sending drawing to Near Me:', err);
+			this.showCopyPasteToast(this.nls('drawingsNearMeFailed'), 'error');
+		}
+	};
+
+	// When an edit to the drawing Near Me is using finishes, pass the new shape along.
+	// Lives here, not in My Drawings, so it works on both tabs.
+	private nearMeFollowEdit = (event: any) => {
+		if (event?.state !== 'complete' || !event.graphics?.length || !this.nearMeEnabled()) return;
+		const edited = [...event.graphics];
+		setTimeout(() => {
+			refreshNearMeAfterEdit(
+				this.props.id, edited,
+				(g: any) => g?.attributes?.name || this.nls('drawingsNearMeDataSource'),
+				this.nls('drawingsNearMeDataSource')
+			).catch((): any => null);
+		}, 250);
 	};
 
 	nls = (id: string, values?: Record<string, any>) => {
@@ -4862,6 +4947,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 				// explicit and survives any path that skips destroy().
 				this._viewHandles.push(this.sketchViewModel.on('create', this.svmGraCreate));
 				this._viewHandles.push(this.sketchViewModel.on('update', this.svmGraUpdate));
+				this._viewHandles.push(this.sketchViewModel.on('update', this.nearMeFollowEdit));
 
 				//console.log('✅ SketchViewModel fully initialized and ready');
 			} catch (error) {
@@ -7820,7 +7906,11 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 		}, () => { this.updateSelectedTextGras() });
 	}
 
+	// Bumped when "no color" is picked, to give the background picker a fresh start (see lib/pickerColor).
+	private _bgPickerKey = 0;
+
 	updateBackgroundColor = (evt) => {
+		if (isClearColor(evt)) this._bgPickerKey++;
 		const color = new Color(evt)
 		let ts: TextSymbol = this.state.currentTextSymbol;
 		ts.backgroundColor = color;
@@ -9662,6 +9752,33 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 						)}
 					</div>
 				)}
+				{/* Near Me: use the drawing as the Near Me widget's search location */}
+				{this.nearMeEnabled() && (
+					<div className="d-flex flex-column align-items-center mb-1" style={{ gap: '2px', width: '100%' }}>
+						<Button
+							size="sm"
+							type="default"
+							onClick={this.sendToNearMeFromDrawTab}
+							disabled={this.getNearMeDrawings().length === 0 || this.state.isActivelyDrawing}
+							title={this.nls('widgetNearMeButtonTip')}
+							aria-label={this.nls('drawingsSetAsNearMeLocation')}
+							style={{ fontSize: '12px', display: 'flex', alignItems: 'center', gap: '5px', width: '215px' }}
+						>
+							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+								<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+								<circle cx="12" cy="10" r="3" />
+							</svg>
+							{this.nls('drawingsSetAsNearMeLocation')}
+						</Button>
+						{this.state.isActivelyDrawing && (
+							<span style={{ fontSize: '10px', color: '#999' }}>{this.nls('widgetFinishDrawingFirst')}</span>
+						)}
+						{!this.state.isActivelyDrawing && this.getNearMeDrawings().length === 0 && (
+							<span style={{ fontSize: '10px', color: '#999' }}>{this.nls('widgetDrawAShapeFirst')}</span>
+						)}
+					</div>
+				)}
+
 				{/* Toast notification for copy/paste feedback */}
 				{this.state.copyPasteToast && (
 					<div
@@ -9931,15 +10048,10 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 				: `rgba(${this.state.fontBackgroundColor.r}, ${this.state.fontBackgroundColor.g}, ${this.state.fontBackgroundColor.b}, ${this.state.fontBackgroundColor.a})`)
 			: 'transparent';
 
-		// True when the text has no background (fully see-through), whether the state holds a string or a Color.
-		const fontBg: any = this.state.fontBackgroundColor;
-		const backgroundIsClear = !fontBg || (typeof fontBg === 'string'
-			? (fontBg === 'transparent' || /^rgba\(\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+\s*,\s*0(\.0+)?\s*\)$/.test(fontBg))
-			: fontBg.a === 0);
-		// The color picker keeps the opacity of the color it opens with. Opened on a see-through
-		// color, every pick from the color square stayed see-through, so nothing seemed to happen
-		// until a standard color (always solid) was picked. Open it on a solid color instead.
-		const backgroundPickerColor = backgroundIsClear ? 'rgba(255,255,0,1)' : backgroundColorString;
+		// The color picker keeps the opacity of the color it opens with (see lib/pickerColor).
+		// "No background" is fully see-through, so it is handed over as no color.
+		const backgroundIsClear = isClearColor(this.state.fontBackgroundColor);
+		const backgroundPickerColor = pickerStartColor(this.state.fontBackgroundColor, '');
 
 		return (
 			<Popper
@@ -10076,12 +10188,13 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 						<div className="w-100" role="group" aria-label={this.nls('widgetFontColorSizeAndStyle')}>
 							<div className='w-100 d-flex justify-content-between align-items-center mb-2'>
 								<ColorPicker
+									presetColors={SOLID_PRESET_COLORS}
 									className="fontcolorpicker"
 									title={this.nls('fontColor')}
 									style={{ padding: '0' }}
 									width={26}
 									height={26}
-									color={this.state.fontColor ? this.state.fontColor : 'rgba(0,0,0,1)'}
+									color={pickerStartColor(this.state.fontColor, 'rgba(0,0,0,1)')}
 									onChange={this.updateTextColor}
 									onClick={e => { this.onColorPickerToggle(e) }}
 									aria-label={this.nls('widgetTextColorPickerCurrentColor', { fontColor: this.state.fontColor })}
@@ -10303,6 +10416,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 						>
 							{this.nls('backgroundColor')}
 							<ColorPicker
+								key={`text-bg-picker-${this._bgPickerKey}`}
 								className='mr-4 ml-2'
 								style={{ padding: '0' }}
 								width={26}
@@ -10348,11 +10462,12 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 										</span>
 									</Label>
 									<ColorPicker
+										presetColors={SOLID_PRESET_COLORS}
 										className='mr-4 fonthalocolorpicker'
 										style={{ padding: '0' }}
 										width={26}
 										height={26}
-										color={this.state.fontHaloColor ? this.state.fontHaloColor : '#000000'}
+										color={pickerStartColor(this.state.fontHaloColor, 'rgba(0,0,0,1)')}
 										onClick={e => { this.onColorPickerToggle(e) }}
 										onChange={this.updateFontHaloColor}
 										disabled={!this.state.fontHaloEnabled}

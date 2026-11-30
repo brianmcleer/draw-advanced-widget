@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "Le widget controller / sidebar qui contient le widget des étiquettes d'envoi. Cela garantit que le panneau du contrôleur s'ouvre avant d'envoyer la géométrie.",
         settingNoWidgetSelectedClickScanApp: "Aucun widget sélectionné. Cliquez sur \"Scan App\" pour détecter les widgets, ou entrez le widget ID manuellement.",
         settingIdentifyByQuery: "Identifier par requête",
+        settingNearMe: "Autour de moi",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Afficher un bouton qui envoie la géométrie du dessin au widget Identifier par Query pour l'identification des fonctionnalités. Le widget Identifier par Query doit également avoir son intégration Draw Widget activée.",
         settingWidgetIdIdentifyWidgetId: "Numéro d'identification: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "Le widget controller / sidebar qui contient le widget Identifier par Query. Cela garantit que le panneau du contrôleur s'ouvre avant d'envoyer la géométrie.",

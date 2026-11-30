@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "ตัวควบคุมวิดเจ็ต / แถบด้านข้างที่บรรจุวิดเจ็ตการส่งจดหมาย นี้ทําให้แน่ใจว่าแผงควบคุมจะเปิด ก่อนที่จะส่งเรขาคณิต",
         settingNoWidgetSelectedClickScanApp: "ยังไม่มีการเลือกวิดเจ็ต คลิก \"Scan App\" เพื่อตรวจสอบวิดเจ็ต หรือใส่หมายเลขวิดเจ็ตด้วยตนเอง",
         settingIdentifyByQuery: "แสดงตัวตามการค้นหา",
+        settingNearMe: "ใกล้ฉัน",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "แสดงปุ่มที่ส่งรูปแบบการวาดไปยังหมายเลขประจําตัว โดยค้นหาวิดเจ็ตสําหรับการแสดงตัวของคุณสมบัติ วิดเจ็ตที่ค้นหา จะต้องมีการเปิดใช้งานการรวมวิดเจ็ตเข้าไปด้วย",
         settingWidgetIdIdentifyWidgetId: "หมายเลขของวิดเจ็ต: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "ตัวควบคุมวิดเจ็ต / แถบด้านข้างที่บรรจุค่าแสดงตัวด้วยการค้นหาวิดเจ็ต นี้ทําให้แน่ใจว่าแผงควบคุมจะเปิด ก่อนที่จะส่งเรขาคณิต",

@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "Контроллер виджета / боковая панель, которая содержит виджет Mailing Labels. Это обеспечивает открытие панели контроллера перед отправкой геометрии.",
         settingNoWidgetSelectedClickScanApp: "Виджет не выбран. Нажмите «Сканировать приложение» для обнаружения виджетов или введите идентификатор виджета вручную.",
         settingIdentifyByQuery: "Определить по запросу",
+        settingNearMe: "Ближайшие",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Покажите кнопку, которая отправляет геометрию рисунка в виджет Identify By Query для идентификации признаков. Виджет Identify By Query также должен включать интеграцию Draw Widget.",
         settingWidgetIdIdentifyWidgetId: "Виджет ID: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "Контроллер виджета / боковая панель, которая содержит виджет Identify By Query. Это обеспечивает открытие панели контроллера перед отправкой геометрии.",

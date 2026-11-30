@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "包含邮件标签部件的部件控制器/ 侧边栏 。 这保证了控制面板在发送几何前打开.",
         settingNoWidgetSelectedClickScanApp: "未选择部件 。 点击“ Scan App” 以检测部件, 或者手工输入部件 ID 。",
         settingIdentifyByQuery: "通过查询识别",
+        settingNearMe: "周边",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "显示一个将绘图几何图案发送到“通过查询识别”部件用于特性识别的按钮。 通过查询识别部件也必须启用其 Draw 部件集成 。",
         settingWidgetIdIdentifyWidgetId: "部件标识 : {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "包含“通过查询识别”部件的部件控制器/侧边栏 。 这保证了控制面板在发送几何前打开.",

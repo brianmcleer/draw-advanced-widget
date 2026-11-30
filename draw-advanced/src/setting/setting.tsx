@@ -6,6 +6,7 @@ import { MapWidgetSelector, SettingSection, SettingRow } from 'jimu-ui/advanced/
 import { Select, Option, defaultMessages as jimuUIDefaultMessages, Checkbox, TextInput, TextArea, Label, Button, Alert, Switch, NumericInput, Tooltip } from 'jimu-ui'
 import { SidePopper } from 'jimu-ui/advanced/setting-components'
 import { ColorPicker } from 'jimu-ui/basic/color-picker'
+import { pickerStartColor, SOLID_PRESET_COLORS } from '../runtime/lib/pickerColor'
 import UnitMaker from './components/unitMaker';
 import { __setIntl, __t, __tc } from './i18n-t'
 
@@ -908,9 +909,10 @@ export default class Setting extends React.PureComponent<SettingProps, SettingSt
                                     <Label style={s.fieldLabel} title={this.nls('settingColorUsedWhenAUser')}>{this.nls('settingDefaultCustomColor')}</Label>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                         <ColorPicker
+                                            presetColors={SOLID_PRESET_COLORS}
                                             width={28}
                                             height={28}
-                                            color={config.defaultBufferColor || '#d83020'}
+                                            color={pickerStartColor(config.defaultBufferColor, 'rgba(216,48,32,1)')}
                                             onChange={(c: string) => this.setConfig('defaultBufferColor', c)}
                                             aria-label={this.nls('settingDefaultBufferCustomColor')}
                                             title={this.nls('settingDefaultCustomBufferColor')}
@@ -949,7 +951,6 @@ export default class Setting extends React.PureComponent<SettingProps, SettingSt
                                     {this.renderCheck('enableMyDrawingsMerge', this.nls('settingMergeSelectedDrawings'), true, this.nls('settingAllowUsersToMergeSelectedGeometries'))}
                                     {this.renderCheck('enableMyDrawingsDuplicate', this.nls('settingDuplicateDrawings'), true, this.nls('settingAllowUsersToDuplicateAnExisting'))}
                                     {this.renderCheck('enableMyDrawingsZoomTo', this.nls('settingZoomToDrawing'), true, this.nls('settingShowAControlThatZoomsThe'))}
-                                    {this.renderCheck('enableMyDrawingsNearMe', this.nls('settingUseDrawingAsNearMeLocation'), true, this.nls('settingShowAButtonThatSendsADrawingToNearMe'))}
                                     {this.renderCheck('enableMyDrawingsProperties', this.nls('settingViewDrawingProperties'), true, this.nls('settingShowThePerDrawingPropertiesDetails'))}
                                     {this.renderCheck('enableMyDrawingsSort', this.nls('settingSortAndFilterControls'), true, this.nls('settingShowSortingAndFilteringControlsAt'))}
                                 </div>
@@ -960,7 +961,7 @@ export default class Setting extends React.PureComponent<SettingProps, SettingSt
                                             enableMyDrawingsImport: true, enableMyDrawingsExport: true,
                                             enableMyDrawingsLock: true, enableMyDrawingsGroup: true,
                                             enableMyDrawingsMerge: true, enableMyDrawingsDuplicate: true,
-                                            enableMyDrawingsZoomTo: true, enableMyDrawingsNearMe: true,
+                                            enableMyDrawingsZoomTo: true,
                                             enableMyDrawingsProperties: true,
                                             enableMyDrawingsSort: true
                                         });
@@ -970,7 +971,7 @@ export default class Setting extends React.PureComponent<SettingProps, SettingSt
                                             enableMyDrawingsImport: false, enableMyDrawingsExport: false,
                                             enableMyDrawingsLock: false, enableMyDrawingsGroup: false,
                                             enableMyDrawingsMerge: false, enableMyDrawingsDuplicate: false,
-                                            enableMyDrawingsZoomTo: false, enableMyDrawingsNearMe: false,
+                                            enableMyDrawingsZoomTo: false,
                                             enableMyDrawingsProperties: false,
                                             enableMyDrawingsSort: false
                                         });
@@ -1155,6 +1156,10 @@ export default class Setting extends React.PureComponent<SettingProps, SettingSt
                         )}
                     </SettingSection>
 
+                    {/* Near Me: on unless turned off, and only shown at runtime when the app has a Near Me widget */}
+                    {this.renderToggle('enableMyDrawingsNearMe', this.nls('settingNearMe'),
+                        this.nls('settingShowButtonsThatSetADrawingAsNearMe'))}
+
                     {this.renderOptInToggle('enableIdentifyByQuery', this.nls('settingIdentifyByQuery'),
                         this.nls('settingShowAButtonThatSendsDrawing2'))}
 
@@ -1272,8 +1277,9 @@ export default class Setting extends React.PureComponent<SettingProps, SettingSt
                                     </Button>
                                 </SettingRow>
                                 <SettingRow>
-                                    <Label className='w-100'>
-                                        {this.nls('settingDefaultLinearUnit2')}
+                                    {/* Label above the dropdown: side by side, long unit names squeezed the label off the panel */}
+                                    <Label className='w-100 d-flex flex-column' style={{ alignItems: 'stretch', gap: '4px' }}>
+                                        <span>{this.nls('settingDefaultLinearUnit2')}</span>
                                         <Select title={this.nls('settingDefaultLinearUnitUsedFor')} aria-label={this.nls('settingDefaultLinearUnit')} onChange={(e) => this.handleDefaultDistance(e.target.value)} value={this.state.defaultDistanceUnit}>
                                             {this.state.availableDistanceUnits.map((unit, index) => (
                                                 <Option key={index} value={index}>{unit.label} ({unit.abbreviation})</Option>
@@ -1292,16 +1298,13 @@ export default class Setting extends React.PureComponent<SettingProps, SettingSt
                                     </Button>
                                 </SettingRow>
                                 <SettingRow>
-                                    <Label className='w-100'>
-                                        {this.nls('settingDefaultAreaUnits')}
+                                    <Label className='w-100 d-flex flex-column' style={{ alignItems: 'stretch', gap: '4px' }}>
+                                        <span>{this.nls('settingDefaultAreaUnits')}</span>
                                         <Select title={this.nls('settingDefaultAreaUnitUsedFor')} aria-label={this.nls('settingDefaultAreaUnit')} onChange={(e) => this.handleDefaultArea(e.target.value)} value={this.state.defaultAreaUnit}>
                                             {this.state.availableAreaUnits.map((unit, index) => (
                                                 <Option key={index} value={index}>{unit.label} ({unit.abbreviation})</Option>
                                             ))}
                                         </Select>
-                                        <span style={{ fontSize: '11px', color: 'var(--calcite-color-text-2, #6c757d)' }}>
-                                            {this.nls('settingNoteSuperscriptCharactersMayNotDisplay')}
-                                        </span>
                                         {this.state.defaultAreaUnit === null && <Alert type='warning'>{this.nls('settingResetDefaultAreaUnits')}</Alert>}
                                     </Label>
                                 </SettingRow>

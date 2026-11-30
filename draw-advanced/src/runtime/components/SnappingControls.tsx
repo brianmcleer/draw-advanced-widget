@@ -3,6 +3,7 @@ import defaultMessages from '../translations/default';
 import { ImmutableObject } from 'jimu-core';
 import { CollapsableCheckbox, Alert, Switch, Label, Select, Option, Slider, NumericInput } from 'jimu-ui';
 import { ColorPicker } from 'jimu-ui/basic/color-picker';
+import { pickerStartColor, SOLID_PRESET_COLORS } from '../lib/pickerColor';
 import type { JimuMapView } from 'jimu-arcgis';
 // FeatureSnappingLayerSource removed in JSAPI 5.0 - featureSources autocasts
 import FeatureLayer from 'esri/layers/FeatureLayer';
@@ -906,7 +907,8 @@ export const SnappingControls = (props: SnappingControlsProps): React.ReactEleme
                                                                 </span>
                                                                 <div title={t('snapSelectACustomColorFor')}>
                                                                     <ColorPicker
-                                                                        color={gridColor}
+                                                                        presetColors={SOLID_PRESET_COLORS}
+                                                                        color={pickerStartColor(gridColor, 'rgba(0,122,194,1)')}
                                                                         onChange={(color) => {
                                                                             setGridColor(color);
                                                                             announce(t('gridColorChanged'), 'polite');

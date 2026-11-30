@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "Kontroler / pasek boczny widżetu, który zawiera widżet etykiet pocztowych. Zapewnia to otwarcie panelu kontrolera przed wysłaniem geometrii.",
         settingNoWidgetSelectedClickScanApp: "Nie wybrano widżetu. Kliknij \"Skanuj aplikację\", aby wykryć widżety lub ręcznie wprowadzić identyfikator widgetu.",
         settingIdentifyByQuery: "Identyfikacja według zapytania",
+        settingNearMe: "Blisko mnie",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Pokaż przycisk, który wysyła geometrię rysunku do widżetu Identify By Query do identyfikacji funkcji. Widget Identyfikacja przez ksero musi również mieć integrację Draw Widget włączone.",
         settingWidgetIdIdentifyWidgetId: "Widget ID: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "Kontroler / pasek boczny widżetu, który zawiera widżet Identyfikacja przez zapytanie. Zapewnia to otwarcie panelu kontrolera przed wysłaniem geometrii.",

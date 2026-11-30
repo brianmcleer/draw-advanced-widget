@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "Kontrolor widgeta / bočna traka koja sadrži widget Mailing Labels. Ovo osigurava otvaranje upravljačkog panela prije slanja geometrije.",
         settingNoWidgetSelectedClickScanApp: "Nije odabran widget. Kliknite Scan App za otkrivanje widgets, ili unesite ID widget ručno.",
         settingIdentifyByQuery: "Identificiraj po upitu",
+        settingNearMe: "Blizu mene",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Prikaži gumb koji šalje geometriju crtanja na ID by Query widget za identifikaciju značajki. Identificirajte po upitu widget također mora imati svoj Draw Widget integracija omogućena.",
         settingWidgetIdIdentifyWidgetId: "ID grafičkog elementa: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "Kontrolor widgeta / bočna traka koja sadrži Identificiraj po upitnom widgetu. Ovo osigurava otvaranje upravljačkog panela prije slanja geometrije.",

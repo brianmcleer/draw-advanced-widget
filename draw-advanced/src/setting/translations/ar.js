@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "المتحكم بالنباتات التي تحتوي على نباتات المايلينج وهذا يكفل فتح لوحة التحكم قبل إرسال الهندسة.",
         settingNoWidgetSelectedClickScanApp: "لم يتم إختياره قم بلعق \"إسكاب\" للكشف عن النوافذ، أو إدخال الهويّة اليدوية.",
         settingIdentifyByQuery: "حدد من قبل كوي",
+        settingNearMe: "بجواري",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "أظهر زراً يُرسل مسحاً جيولوجياً للتعرّف من قِبَل (كوري) من أجل تحديد الهوية ويجب أيضاً أن يُمكّن نظام تحديد الهوية بواسطة نظام كويري للبرمجيات من الاندماج.",
         settingWidgetIdIdentifyWidgetId: "هوية الزوجة: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "المتحكم بالنباتات الذي يحتوي على التعرّف من قبل (كوري) وهذا يكفل فتح لوحة التحكم قبل إرسال الهندسة.",

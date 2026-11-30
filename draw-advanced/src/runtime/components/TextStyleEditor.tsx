@@ -12,6 +12,7 @@ import {
     Switch
 } from 'jimu-ui';
 import { ColorPicker } from 'jimu-ui/basic/color-picker';
+import { isClearColor, pickerStartColor, SOLID_PRESET_COLORS } from '../lib/pickerColor';
 // CloseOutlined removed - no longer needed
 import TextSymbol from 'esri/symbols/TextSymbol';
 import Font from 'esri/symbols/Font';
@@ -110,6 +111,8 @@ export const TextStyleEditor: React.FC<Props> = ({ currentTextSymbol, updateSymb
     const [horizontalAlignment, setHorizontalAlignment] = React.useState<'left' | 'center' | 'right'>('center');
     const [verticalAlignment, setVerticalAlignment] = React.useState<'top' | 'middle' | 'bottom' | 'baseline'>('middle');
     const [fontBackgroundColor, setFontBackgroundColor] = React.useState<string>('rgba(0,0,0,0)');
+    // Bumped when "no color" is picked, to give the background picker a fresh start (see lib/pickerColor).
+    const [bgPickerKey, setBgPickerKey] = React.useState(0);
     const [fontHaloEnabled, setFontHaloEnabled] = React.useState<boolean>(false);
     const [haloDetailsOpen, setHaloDetailsOpen] = React.useState<boolean>(false);
     const [fontHaloColor, setFontHaloColor] = React.useState<string>('rgba(255,255,255,1)');
@@ -600,6 +603,7 @@ export const TextStyleEditor: React.FC<Props> = ({ currentTextSymbol, updateSymb
     };
 
     const updateBackgroundColor = (newColor: string) => {
+        if (isClearColor(newColor)) setBgPickerKey(k => k + 1);
         setFontBackgroundColor(newColor);
         if (!symbol) return;
         const updated = symbol.clone();
@@ -878,12 +882,13 @@ export const TextStyleEditor: React.FC<Props> = ({ currentTextSymbol, updateSymb
                             {t('fontColorPickerCurrentColorIs', { fontColor })}
                         </span>
                         <ColorPicker
+                            presetColors={SOLID_PRESET_COLORS}
                             className="fontcolorpicker"
                             title={t('textStyleFontColorFontcolorClickTo', { fontColor: fontColor })}
                             style={{ padding: '0' }}
                             width={24}
                             height={24}
-                            color={fontColor || 'rgba(0,0,0,1)'}
+                            color={pickerStartColor(fontColor, 'rgba(0,0,0,1)')}
                             onChange={updateFontColor}
                             aria-label={t('textStyleFontColorPickerCurrentColor', { fontColor: fontColor })}
                             aria-describedby={ids.fontColorDesc}
@@ -1213,11 +1218,12 @@ export const TextStyleEditor: React.FC<Props> = ({ currentTextSymbol, updateSymb
                             <label style={{ fontSize: '11px', color: 'var(--calcite-color-text-2, #374151)', fontWeight: 500 }}>{t('textStyleColor')}</label>
                             <div style={{ border: '1px solid var(--calcite-color-text-3, #9ca3af)', borderRadius: '3px', padding: '1px', lineHeight: 0 }}>
                                 <ColorPicker
+                                    presetColors={SOLID_PRESET_COLORS}
                                     id={ids.haloColorPicker}
                                     style={{ padding: '0' }}
                                     width={22}
                                     height={22}
-                                    color={fontHaloColor}
+                                    color={pickerStartColor(fontHaloColor, 'rgba(255,255,255,1)')}
                                     onChange={updateFontHaloColor}
                                     aria-label={t('textStyleHaloColorPickerCurrentFonthalocolor', { fontHaloColor: fontHaloColor })}
                                     aria-describedby={ids.haloColorDesc}
@@ -1312,19 +1318,20 @@ export const TextStyleEditor: React.FC<Props> = ({ currentTextSymbol, updateSymb
                             {t('background')}
                         </label>
                         <span id={ids.bgColorDesc} className="sr-only" style={{ position: 'absolute', left: '-10000px', width: '1px', height: '1px', overflow: 'hidden' }}>
-                            {t('backgroundColorBehindTheTextCurrent')} {fontBackgroundColor === 'rgba(0,0,0,0)' ? t('transparentNoBackground') : fontBackgroundColor}{t('opensColorSelectionDialog')}
+                            {t('backgroundColorBehindTheTextCurrent')} {isClearColor(fontBackgroundColor) ? t('transparentNoBackground') : fontBackgroundColor}{t('opensColorSelectionDialog')}
                         </span>
                         <ColorPicker
+                            key={`text-bg-picker-${bgPickerKey}`}
                             id={ids.bgColorPicker}
                             style={{ padding: '0' }}
                             width={26}
                             height={26}
-                            color={fontBackgroundColor === 'rgba(0,0,0,0)' ? '' : fontBackgroundColor}
+                            color={pickerStartColor(fontBackgroundColor, '')}
                             onChange={updateBackgroundColor}
-                            aria-label={t('backgroundColorPickerCurrentlyFontBackgroundColor', { fontBackgroundColor: fontBackgroundColor === 'rgba(0,0,0,0)' ? 'transparent' : fontBackgroundColor })}
+                            aria-label={t('backgroundColorPickerCurrentlyFontBackgroundColor', { fontBackgroundColor: isClearColor(fontBackgroundColor) ? 'transparent' : fontBackgroundColor })}
                             aria-describedby={ids.bgColorDesc}
                             aria-haspopup="dialog"
-                            title={t('backgroundColorFontBackgroundColorClickToSelect', { fontBackgroundColor: fontBackgroundColor === 'rgba(0,0,0,0)' ? t('noneTransparent') : fontBackgroundColor })}
+                            title={t('backgroundColorFontBackgroundColorClickToSelect', { fontBackgroundColor: isClearColor(fontBackgroundColor) ? t('noneTransparent') : fontBackgroundColor })}
                         />
                     </div>
 

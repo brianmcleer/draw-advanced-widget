@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "Pengontrol widget / bilah sisi yang memuat widget Label Mailing. Ini memastikan panel pengendali terbuka sebelum mengirim geometri.",
         settingNoWidgetSelectedClickScanApp: "Tak ada widget yang dipilih. Klik \"Pindai App\" untuk mendeteksi widget, atau masukkan ID widget secara manual.",
         settingIdentifyByQuery: "Identifikasi Dengan Query",
+        settingNearMe: "Di Dekat Saya",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Tampilkan sebuah tombol yang mengirim gambar geometri ke Identifikasi Dengan widget Query untuk identifikasi fitur. Identifikasi Dengan widget Query juga harus memiliki integrasi Sdraw Widget yang diaktifkan.",
         settingWidgetIdIdentifyWidgetId: "ID Widget: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "Pengontrol widget / bilah sisi yang memuat widget Identifikasi Oleh Query. Ini memastikan panel pengendali terbuka sebelum mengirim geometri.",

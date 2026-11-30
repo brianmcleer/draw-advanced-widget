@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "A widget vezérlő / oldalsó, amely tartalmazza a Mailing Labels widget. Ez biztosítja, hogy a vezérlőpanel a geometria küldése előtt kinyíljon.",
         settingNoWidgetSelectedClickScanApp: "Nincs kijelölve. Kattintson a \"Keresés App\" gombra a widgets felismeréséhez, vagy adja meg a widget ID manuálisan.",
         settingIdentifyByQuery: "Kijelölés",
+        settingNearMe: "Közelemben",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Jelölje meg azt a gombot, amely rajzgeometriát küld az Identification By Query widget funkcióazonosításhoz. Az Identifier By Query widget-nek is engedélyeznie kell a Draw Widget integrálását.",
         settingWidgetIdIdentifyWidgetId: "Widget ID: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "A widget controller / sidebar, amely tartalmazza az identification By Query widget. Ez biztosítja, hogy a vezérlőpanel a geometria küldése előtt kinyíljon.",

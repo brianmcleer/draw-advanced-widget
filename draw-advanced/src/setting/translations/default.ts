@@ -228,6 +228,8 @@ export default {
   settingTheWidgetControllerSidebarThatContains: 'The widget controller / sidebar that contains the Mailing Labels widget. This ensures the controller panel opens before sending geometry.',
   settingNoWidgetSelectedClickScanApp: 'No widget selected. Click "Scan App" to detect widgets, or enter the widget ID manually.',
   settingIdentifyByQuery: 'Identify By Query',
+  settingNearMe: 'Near Me',
+  settingShowButtonsThatSetADrawingAsNearMe: 'Show a "Set as Near Me location" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.',
   settingShowAButtonThatSendsDrawing2: 'Show a button that sends drawing geometry to the Identify By Query widget for feature identification. The Identify By Query widget must also have its Draw Widget integration enabled.',
   settingWidgetIdIdentifyWidgetId: 'Widget ID: {identifyWidgetId}',
   settingTheWidgetControllerSidebarThatContains2: 'The widget controller / sidebar that contains the Identify By Query widget. This ensures the controller panel opens before sending geometry.',

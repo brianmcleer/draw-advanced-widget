@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "בקר widget / Sidebar המכיל את התווית Mailing widget. זה מבטיח את לוח הבקרה נפתח לפני שליחת הגיאומטריה.",
         settingNoWidgetSelectedClickScanApp: "לא נבחר widget. לחץ על \"Scan App\" כדי לזהות widgets, או להיכנס מזהה widget באופן ידני.",
         settingIdentifyByQuery: "תגית: Query",
+        settingNearMe: "קרוב אלי",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "הצג כפתור שולח ציור גאומטריה לזהות על ידי Query widget עבור זיהוי תכונה. זיהוי על ידי Query widget חייב גם יש את שילוב ה-Widget שלה.",
         settingWidgetIdIdentifyWidgetId: "Widget ID: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "בקר widget / צד המכיל את זהה על ידי Query widget. זה מבטיח את לוח הבקרה נפתח לפני שליחת הגיאומטריה.",

@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "Widget kontrolieris / sānjosla, kas satur pasta etiķetes widget. Tas nodrošina kontroliera paneļa atvēršanu pirms ģeometrijas nosūtīšanas.",
         settingNoWidgetSelectedClickScanApp: "Nav izvēlēts sīkrīks. Noklikšķiniet uz \"Scan App\", lai noteiktu widgets, vai ievadiet widget ID manuāli.",
         settingIdentifyByQuery: "Identificēt pēc pieprasījuma",
+        settingNearMe: "Manā apkaimē",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Rādīt pogu, kas sūta zīmēšanas ģeometriju uz Identificēt pēc vaicājuma logdaļu funkciju identifikācijai. Identificēt pēc vaicājuma widget jābūt arī tās Draw logdaļu integrāciju ieslēgts.",
         settingWidgetIdIdentifyWidgetId: "Logdaļas ID: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "Logdaļu kontrolieris / sānjosla, kas satur Identificēt pēc vaicājuma widget. Tas nodrošina kontroliera paneļa atvēršanu pirms ģeometrijas nosūtīšanas.",

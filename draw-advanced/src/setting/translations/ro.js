@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "Controlerul widget / bara laterală care conține widget-ul Mailing Labels. Aceasta asigură deschiderea panoului de control înainte de trimiterea geometriei.",
         settingNoWidgetSelectedClickScanApp: "Niciun widget selectat. Faceți clic pe \"Scan App\" pentru a detecta widget-uri, sau introduceți manual ID-ul widget.",
         settingIdentifyByQuery: "Identifică după întrebare",
+        settingNearMe: "Aproape de mine",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Arată un buton care trimite desen geometrie la Identificați de widget Query pentru identificarea caracteristicilor. widget-ul Identificați de Query trebuie să aibă, de asemenea, integrarea lui Draw Widget activat.",
         settingWidgetIdIdentifyWidgetId: "ID Widget: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "Controlerul widget / bara laterală care conține widget-ul Identificați de întrebare. Aceasta asigură deschiderea panoului de control înainte de trimiterea geometriei.",

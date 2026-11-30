@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "Ο ελεγκτής γραφικού συστατικού / πλευρική μπάρα που περιέχει το γραφικό συστατικό Mailing Labels. Αυτό εξασφαλίζει ότι ο πίνακας ελέγχου ανοίγει πριν από την αποστολή γεωμετρίας.",
         settingNoWidgetSelectedClickScanApp: "Δεν επιλέχθηκε γραφικό συστατικό. Κάντε κλικ στο \"Scan App\" για να ανιχνεύσετε widgets, ή εισάγετε το widget ID με το χέρι.",
         settingIdentifyByQuery: "Αναγνώριση με ερώτηση",
+        settingNearMe: "Κοντά σε μένα",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Εμφάνιση ενός κουμπιού που στέλνει τη γεωμετρία σχεδίασης στο γραφικό συστατικό Identification By Query για την αναγνώριση χαρακτηριστικών. Το γραφικό συστατικό Identification By Query πρέπει επίσης να έχει ενεργοποιημένη την ενσωμάτωση γραφικού υλικού Draw.",
         settingWidgetIdIdentifyWidgetId: "Ταυτότητα συστατικού: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "Ο ελεγκτής γραφικού συστατικού / πλευρική μπάρα που περιέχει το γραφικό συστατικό Identification By Query. Αυτό εξασφαλίζει ότι ο πίνακας ελέγχου ανοίγει πριν από την αποστολή γεωμετρίας.",

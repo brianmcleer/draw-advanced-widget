@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "Krmilnik widget / stranska vrstica, ki vsebuje gradnik Mailing Labels. To zagotavlja, da se krmilna plošča odpre pred pošiljanjem geometrije.",
         settingNoWidgetSelectedClickScanApp: "Ni izbranega gradnika. Kliknite \"Scan App\" za odkrivanje gradnikov, ali pa ročno vnesite ID gradnika.",
         settingIdentifyByQuery: "Identificiraj po poizvedbi",
+        settingNearMe: "V bližini",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Prikaži gumb, ki pošlje geometrijo risanja v Identifikacijo z gradnikom Query za identifikacijo funkcije. Identificiraj z gradnikom Query mora imeti omogočeno tudi integracijo Draw gradnika.",
         settingWidgetIdIdentifyWidgetId: "ID gradnika: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "Krmilnik gradnika / stranska vrstica, ki vsebuje Identificiraj z gradnikom Query. To zagotavlja, da se krmilna plošča odpre pred pošiljanjem geometrije.",

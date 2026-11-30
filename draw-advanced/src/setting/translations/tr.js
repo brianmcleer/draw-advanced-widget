@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "Mailing Etiketler widget'ı içeren widget kontrolörü / yanbar. Bu, kontrol paneli geometri göndermeden önce açılır.",
         settingNoWidgetSelectedClickScanApp: "Hiçbir widget seçilmiş değildir. Widgets'ı tespit etmek için \"Scan App\" veya widget ID'ye manuel olarak girmek.",
         settingIdentifyByQuery: "Sorgu Tarafından Tanım",
+        settingNearMe: "Yakınımda",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Geometriyi belirli bir tanımlama için Sorgu widget'ına gönderen bir düğme gösterin. Sorgu widget'ın Tanımlanması ayrıca Draw Widget entegrasyonuna sahip olmalıdır.",
         settingWidgetIdIdentifyWidgetId: "Widget ID: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "Sorgu öğesi tarafından Tanımlanan widget / sidebar. Bu, kontrol paneli geometri göndermeden önce açılır.",

@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "Den widget controller / sidebar, der indeholder Mailing Labels widget. Dette sikrer, at kontrolpanelet åbner, før du sender geometri.",
         settingNoWidgetSelectedClickScanApp: "Ingen kontrol valgt. Klik på \"Scan App\" for at detektere widgets, eller indtast widget ID manuelt.",
         settingIdentifyByQuery: "Identificer ved forespørgsel",
+        settingNearMe: "I nærheden af mig",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Vis en knap der sender tegningsgeometri til Identificer ved forespørgsel kontrol for funktion identifikation. Den Identificere ved forespørgsel widget skal også have sin Draw Widget integration aktiveret.",
         settingWidgetIdIdentifyWidgetId: "KontrolID: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "Den kontrol controller / sidebar, der indeholder Identificere ved forespørgsel kontrol. Dette sikrer, at kontrolpanelet åbner, før du sender geometri.",

@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "Valdiklis valdiklis / šoninė juosta, kurioje yra pašto ženklų valdiklis. Tai užtikrina, kad valdiklio skydelis atsidarys prieš siunčiant geometriją.",
         settingNoWidgetSelectedClickScanApp: "Nepasirinktas joks elementas. Spustelėkite \"Scan App\" aptikti raštai, arba įveskite valdikliui ID rankiniu būdu.",
         settingIdentifyByQuery: "Nustatyti pagal užklausą",
+        settingNearMe: "Netoli manęs",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Rodyti mygtuką, kuris siunčia braižymo geometriją į \"Nustatyti pagal užklausą valdikliui identifikuoti\". Identifikuoti pagal užklausą valdikliui taip pat turi turėti savo Draw valdikliui integracija įjungta.",
         settingWidgetIdIdentifyWidgetId: "Valdiklio ID: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "Valdiklis valdiklis / šoninė juosta, kurioje yra nustatyti pagal užklausą valdiklis. Tai užtikrina, kad valdiklio skydelis atsidarys prieš siunčiant geometriją.",

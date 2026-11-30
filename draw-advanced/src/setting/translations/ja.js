@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "Mailing Labelsウィジェットを含むウィジェットコントローラ/サイドバー。 これにより、ジオメトリを送信する前に、コントローラパネルが開きます。",
         settingNoWidgetSelectedClickScanApp: "ウィジェットが選択されていません。 「Scan App」をクリックしてウィジェットを検出したり、ウィジェットIDを手動で入力します。",
         settingIdentifyByQuery: "クエリで識別する",
+        settingNearMe: "近隣検索",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "描画ジオメトリを Query ウィジェットで Query ウィジェット へ 送信するボタンを表示 して、 機能識別を します。 クエリウィジェットによるIdentifyは、Drawウィジェットの統合を有効にする必要があります。",
         settingWidgetIdIdentifyWidgetId: "ウィジェットID: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "ウィジェットのコントローラー/サイドバーには、クエリウィジェットで識別するウィジェットが含まれています。 これにより、ジオメトリを送信する前に、コントローラパネルが開きます。",

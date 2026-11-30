@@ -1,4 +1,5 @@
-import { React, DataSourceManager, DataActionManager, DataLevel, DataSourceTypes, Immutable, getAppStore } from 'jimu-core';
+import { React } from 'jimu-core';
+import { appHasNearMe, canBeNearMeLocation, sendToNearMe } from '../lib/nearMe';
 import defaultMessages from '../translations/default';
 const { useState, useEffect, useRef } = React as any;
 import { Button, TextInput, NumericInput, Switch, Slider, Label, AdvancedButtonGroup, Select, Option, Popper } from 'jimu-ui';
@@ -6132,177 +6133,45 @@ export class MyDrawingsPanel extends React.PureComponent<MyDrawingsPanelProps, M
     // Near Me: use a drawing as the search location
     // ========================================================================
 
-    // Cache of Near Me widget ids, keyed on the app config's widgets object (changes only when the app config does)
-    private _nearMeIdsFor: any = null;
-    private _nearMeIds: string[] = [];
-
-    /** Ids of the Near Me widgets in this app. Empty when the app has none. */
-    getNearMeWidgetIds = (): string[] => {
-        try {
-            const widgets = getAppStore().getState()?.appConfig?.widgets || {};
-            if (widgets === this._nearMeIdsFor) return this._nearMeIds;
-            this._nearMeIdsFor = widgets;
-            this._nearMeIds = Object.keys(widgets).filter((id) => {
-                const w = widgets[id];
-                return !!w && (w.manifest?.name === 'near-me' || String(w.uri || '').indexOf('/near-me/') >= 0);
-            });
-            return this._nearMeIds;
-        } catch (_) {
-            return [];
-        }
-    };
-
     /** True when the "Set as Near Me location" button should be offered at all. */
     canSendToNearMe = (): boolean => {
         if (!this.ff('enableNearMeLocation')) return false;
         if (!this.props.widgetId) return false;
-        return this.getNearMeWidgetIds().length > 0;
+        return appHasNearMe();
     };
 
     /** True when this drawing can be a location: it has a geometry and is not a text label. */
-    canDrawingBeNearMeLocation = (graphic: any): boolean => {
-        if (!graphic?.geometry) return false;
-        if ((graphic.symbol as any)?.type === 'text') return false;
-        const type = graphic.geometry.type;
-        return type === 'point' || type === 'multipoint' || type === 'polyline' || type === 'polygon' || type === 'extent';
+    canDrawingBeNearMeLocation = (graphic: any): boolean => canBeNearMeLocation(graphic);
+
+    // A short notice inside this panel. Never a browser alert: the parent's showAlert opens one,
+    // which stops the page until it is dismissed.
+    private _nearMeNoticeTimer: any = null;
+    private showNearMeNotice = (message: string, type: 'success' | 'error' | 'info') => {
+        if (this._nearMeNoticeTimer) clearTimeout(this._nearMeNoticeTimer);
+        this.setState({ alertMessage: message, alertType: type, showAlert: true });
+        this._nearMeNoticeTimer = setTimeout(() => {
+            this._nearMeNoticeTimer = null;
+            this.setState({ showAlert: false });
+        }, 3000);
     };
 
-    /**
-     * Near Me's "Set location" data action only takes records that belong to a feature layer data
-     * source with a geometry type (it looks the data source up by id to read that type). Drawings
-     * have no data source, so this creates one small in-memory data source per geometry type, the
-     * first time it is needed. They are not saved in the app config.
-     */
-    private getDrawingDataSource = async (kind: 'point' | 'multipoint' | 'polyline' | 'polygon'): Promise<any> => {
-        const id = `${this.props.widgetId}-drawing-${kind}`;
-        const manager = DataSourceManager.getInstance();
-        const existing = manager.getDataSource(id);
-        if (existing) return existing;
-        const geometryType = kind === 'point' ? 'esriGeometryPoint'
-            : kind === 'multipoint' ? 'esriGeometryMultipoint'
-                : kind === 'polyline' ? 'esriGeometryPolyline' : 'esriGeometryPolygon';
-        const dataSourceJson = Immutable({
-            id,
-            type: (DataSourceTypes && DataSourceTypes.FeatureLayer) || 'FEATURE_LAYER',
-            label: this.nls('drawingsNearMeDataSource'),
-            geometryType,
-            isDataInDataSourceInstance: true,
-            schema: {
-                idField: 'OBJECTID',
-                fields: {
-                    OBJECTID: { jimuName: 'OBJECTID', name: 'OBJECTID', alias: 'OBJECTID', type: 'NUMBER', esriType: 'esriFieldTypeOID' },
-                    name: { jimuName: 'name', name: 'name', alias: 'Name', type: 'STRING', esriType: 'esriFieldTypeString' }
-                }
-            }
-        });
-        return manager.createDataSource({ id, dataSourceJson });
-    };
-
-    // The drawing Near Me is currently using as its location, so an edit to it can be passed along.
-    // geometryKey is the geometry as it was sent; it tells a real edit from a plain select and deselect.
-    private _nearMeSent: { uniqueId: string | null; graphic: any; geometryKey: string } | null = null;
-
-    private nearMeGeometryKey = (geometry: any): string => {
-        try { return JSON.stringify(geometry.toJSON()); } catch (_) { return ''; }
-    };
-
-    /**
-     * Hands one graphic to the Near Me widget as its search location, through Near Me's own
-     * "Set location" data action. Going through the data action manager means the builder's data
-     * action settings are respected and Near Me opens itself if it sits in a widget controller.
-     * Returns 'sent', or 'not-ready' when Near Me has no action that can take it. Throws on failure.
-     */
-    private pushGraphicToNearMe = async (graphic: any, name: string): Promise<'sent' | 'not-ready'> => {
-        const widgetId = this.props.widgetId;
-
-        // A copy, so the record never touches the graphic that is drawn on the map
-        let geometry: any = graphic.geometry;
-        if (geometry.type === 'extent') {
-            geometry = Polygon.fromExtent(geometry);
-        } else if (typeof geometry.clone === 'function') {
-            geometry = geometry.clone();
-        }
-        const kind = geometry.type as 'point' | 'multipoint' | 'polyline' | 'polygon';
-
-        const dataSource = await this.getDrawingDataSource(kind);
-        if (!dataSource) throw new Error('No data source');
-
-        const feature = new Graphic({ geometry, attributes: { OBJECTID: 1, name } });
-        const record = dataSource.buildRecord(feature);
-        dataSource.setSourceRecords([record]);
-
-        const dataSets = [{ dataSource, records: [record], name, label: name, type: 'selected' }];
-        const level = (DataLevel && DataLevel.Records) || 'RECORDS';
-        const actionManager = DataActionManager.getInstance();
-        const nearMeIds = this.getNearMeWidgetIds();
-        const findActions = async (): Promise<any[]> => {
-            const supported = await actionManager.getSupportedActions(widgetId, dataSets, level);
-            return ((supported && supported.locate) || []).filter((a: any) => a && nearMeIds.indexOf(a.widgetId) >= 0);
-        };
-
-        let actions = await findActions();
-        if (actions.length === 0) {
-            // Near Me's action may not be registered yet if Near Me has never been loaded; register it and look again
-            const registered = actionManager.getActions() || [];
-            const missing = nearMeIds.filter(id => !registered.some((a: any) => a && a.widgetId === id));
-            if (missing.length > 0) {
-                const widgets = getAppStore().getState()?.appConfig?.widgets || {};
-                await Promise.all(missing.map(id => Promise.resolve(actionManager.registerWidgetActions(widgets[id])).catch((): any => null)));
-                actions = await findActions();
-            }
-        }
-        if (actions.length === 0) return 'not-ready';
-
-        await actionManager.executeDataAction(actions[0], dataSets, level, widgetId);
-        this._nearMeSent = {
-            uniqueId: graphic.attributes?.uniqueId || null,
-            graphic,
-            geometryKey: this.nearMeGeometryKey(graphic.geometry)
-        };
-        return 'sent';
-    };
-
-    /** The "Set as Near Me location" button on a drawing. */
+    /** The "Set as Near Me location" button on a drawing. The sending itself is in lib/nearMe. */
     sendDrawingToNearMe = async (index: number, e: React.MouseEvent) => {
         e.stopPropagation();
         const graphic: any = this.state.drawings[index];
-        if (!this.props.widgetId || !this.canDrawingBeNearMeLocation(graphic)) return;
+        if (!this.props.widgetId || !canBeNearMeLocation(graphic)) return;
         const name: string = graphic.attributes?.name || this.nls('drawingIndex', { index: index + 1 });
 
         try {
-            const result = await this.pushGraphicToNearMe(graphic, name);
+            const result = await sendToNearMe(this.props.widgetId, graphic.geometry, name, this.nls('drawingsNearMeDataSource'), graphic);
             if (result === 'not-ready') {
-                this.showLocalAlert(this.nls('drawingsNearMeNotReady'), 'info');
+                this.showNearMeNotice(this.nls('drawingsNearMeNotReady'), 'info');
                 return;
             }
-            this.showLocalAlert(this.nls('drawingsNearMeSent', { name }), 'success');
+            this.showNearMeNotice(this.nls('drawingsNearMeSent', { name }), 'success');
         } catch (error) {
             console.error('Error sending drawing to Near Me:', error);
-            this.showLocalAlert(this.nls('drawingsNearMeFailed'), 'error');
-        }
-    };
-
-    /**
-     * Called when an edit on the map finishes. If one of the edited graphics is the drawing Near Me
-     * is using and its shape really changed, send the new shape so Near Me's buffer and results
-     * follow the edit. Quiet on purpose: Near Me redrawing is the feedback.
-     */
-    private refreshNearMeLocationAfterEdit = async (graphics: any[]) => {
-        const sent = this._nearMeSent;
-        if (!sent || !this.canSendToNearMe()) return;
-        const graphic = (graphics || []).find((g: any) =>
-            g === sent.graphic || (!!sent.uniqueId && g?.attributes?.uniqueId === sent.uniqueId));
-        if (!graphic || !this.canDrawingBeNearMeLocation(graphic)) return;
-        if (this.nearMeGeometryKey(graphic.geometry) === sent.geometryKey) return;
-
-        try {
-            const index = this.state.drawings.findIndex((d: any) =>
-                d === graphic || (!!sent.uniqueId && d?.attributes?.uniqueId === sent.uniqueId));
-            const name: string = graphic.attributes?.name || this.nls('drawingIndex', { index: (index >= 0 ? index : 0) + 1 });
-            const result = await this.pushGraphicToNearMe(graphic, name);
-            if (result === 'not-ready') this._nearMeSent = null; // Near Me can no longer take it; stop following
-        } catch (error) {
-            console.warn('Could not update the Near Me location after an edit:', error);
+            this.showNearMeNotice(this.nls('drawingsNearMeFailed'), 'error');
         }
     };
 
@@ -7593,16 +7462,6 @@ export class MyDrawingsPanel extends React.PureComponent<MyDrawingsPanelProps, M
                 } catch (error) {
                     console.warn('MyDrawingsPanel update listener error:', error);
                 }
-            }));
-        }
-
-        // Near Me: when an edit to the drawing Near Me is using finishes, pass the new shape along.
-        // Its own listener so it works the same with the internal and the shared SketchViewModel.
-        if (this.sketchViewModel) {
-            this._svmListenerHandles.push(this.sketchViewModel.on("update", (event) => {
-                if (event.state !== "complete" || !this._nearMeSent || !event.graphics?.length) return;
-                const edited = [...event.graphics];
-                setTimeout(() => { this.refreshNearMeLocationAfterEdit(edited); }, 250);
             }));
         }
 

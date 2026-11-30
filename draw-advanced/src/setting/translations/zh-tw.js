@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "包含 Mailing 標籤元件的元件控制器/ 侧列 。 這能确保控制器面板在傳送几何前開啟 。",
         settingNoWidgetSelectedClickScanApp: "未選擇元件 。 點擊「 扫描應用程式」 以偵測元件, 或是手動輸入元件 ID 。",
         settingIdentifyByQuery: "依查詢身份",
+        settingNearMe: "靠近我",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "顯示按鍵, 將繪圖几何送至 Qery 辨識元件, 以便特性辨識 。 由查詢的辨識元件也必須啟動其 Draw 元件集成 。",
         settingWidgetIdIdentifyWidgetId: "元件代碼 : {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "包含「 查詢」 元件的元件控制器/ 侧列 。 這能确保控制器面板在傳送几何前開啟 。",

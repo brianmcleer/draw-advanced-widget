@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "Контролер віджету / бічний панель, який містить віджет етикеток розсилки. Це забезпечує панель контролера перед відправкою геометрії.",
         settingNoWidgetSelectedClickScanApp: "Не вибрано віджет. Натисніть \"Scan App\" для виявлення віджетів або введіть ідентифікатор віджету вручну.",
         settingIdentifyByQuery: "Визначення запитів",
+        settingNearMe: "Найближчі",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Показати кнопку, яка надсилає геометрію малювання до Віджети за допомогою Query віджету для ідентифікації функцій. Увімкніть віджет «Identify By Query», щоб мати можливість інтегрувати інтеграцію з Widget.",
         settingWidgetIdIdentifyWidgetId: "Ім'я користувача: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "Контролер віджету / бічний панель, який містить ідентифікатор за допомогою Query віджет. Це забезпечує панель контролера перед відправкою геометрії.",

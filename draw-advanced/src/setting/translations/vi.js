@@ -213,6 +213,8 @@ System.register([], function (e) {
         settingTheWidgetControllerSidebarThatContains: "Điều khiển ô điều khiển ô điều khiển / thanh bên chứa ô điều khiển thư điện tử. Điều này đảm bảo bảng điều khiển mở ra trước khi gửi hình học.",
         settingNoWidgetSelectedClickScanApp: "Chưa chọn ô điều khiển. Nhấn \"Scan App\" để phát hiện ô điều khiển, hoặc nhập mã nhận diện ô điều khiển.",
         settingIdentifyByQuery: "Tìm kiếm qua Truy vấn",
+        settingNearMe: "Ở Gần Tôi",
+        settingShowButtonsThatSetADrawingAsNearMe: "Show a \"Set as Near Me location\" button on the Draw tab and on each drawing in My Drawings. Near Me then buffers and searches around the drawing. The buttons only appear when the app has a Near Me widget.",
         settingShowAButtonThatSendsDrawing2: "Hiển thị một nút gửi hình học vẽ tới xác định bởi ô điều khiển truy vấn để nhận diện tính năng. Cần phải xác định khả năng tích hợp của ô điều khiển truy vấn.",
         settingWidgetIdIdentifyWidgetId: "ID ô điều khiển: {identifyWidgetId}",
         settingTheWidgetControllerSidebarThatContains2: "Bộ điều khiển ô điều khiển ô điều khiển / thanh bên chứa bộ nhận diện bởi ô điều khiển truy vấn. Điều này đảm bảo bảng điều khiển mở ra trước khi gửi hình học.",

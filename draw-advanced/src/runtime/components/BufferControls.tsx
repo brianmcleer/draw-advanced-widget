@@ -2,6 +2,7 @@ import { React, hooks } from 'jimu-core';
 import defaultMessages from '../translations/default';
 import { Label, NumericInput, Select, Option, Button, Checkbox } from 'jimu-ui';
 import { ColorPicker } from 'jimu-ui/basic/color-picker';
+import { pickerStartColor, SOLID_PRESET_COLORS } from '../lib/pickerColor';
 import { CollapsableCheckbox } from 'jimu-ui/advanced/setting-components';
 import GraphicsLayer from 'esri/layers/GraphicsLayer';
 import Graphic from 'esri/Graphic';
@@ -1497,10 +1498,11 @@ export const BufferControls: React.FC<BufferControlsProps> = ({ jimuMapView, ske
                                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                                         <span style={{ fontSize: '12px' }}>{t('bufferFill')}</span>
                                         <ColorPicker
+                                            presetColors={SOLID_PRESET_COLORS}
                                             style={{ padding: 0 }}
                                             width={24}
                                             height={24}
-                                            color={bufferColor || 'rgba(216,48,32,1)'}
+                                            color={pickerStartColor(bufferColor, 'rgba(216,48,32,1)')}
                                             onChange={handleBufferColorChange}
                                             title={t('bufferFillColorBufferColorClickTo', { bufferColor })}
                                             aria-label={t('bufferFillColorPickerCurrentColor', { bufferColor })}
@@ -1510,10 +1512,11 @@ export const BufferControls: React.FC<BufferControlsProps> = ({ jimuMapView, ske
                                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                                         <span style={{ fontSize: '12px' }}>{t('bufferOutline')}</span>
                                         <ColorPicker
+                                            presetColors={SOLID_PRESET_COLORS}
                                             style={{ padding: 0 }}
                                             width={24}
                                             height={24}
-                                            color={bufferOutlineColor || 'rgba(216,48,32,1)'}
+                                            color={pickerStartColor(bufferOutlineColor, 'rgba(216,48,32,1)')}
                                             onChange={handleBufferOutlineColorChange}
                                             title={t('bufferOutlineColorBufferOutlineColorClickTo', { bufferOutlineColor })}
                                             aria-label={t('bufferOutlineColorPickerCurrentColor', { bufferOutlineColor })}
