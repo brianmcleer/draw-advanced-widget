@@ -135,6 +135,8 @@ Please report bugs, ideas, and questions on the [Esri Community blog post](https
 
 ## Changelog
 
+- 2026-11-30 v4.9.3: Fixed a page freeze when the opacity slider was used in the grid color picker.
+
 - 2026-11-30 v4.9.2: Fixed the custom grid color not reaching the grid (the grid stayed pink).
 
 - 2026-11-30 v4.9.1: Near Me fixes from review. No more browser alert, a "Set as Near Me location" button on the Draw tab with the other integration buttons, and the setting moved to Integrations.

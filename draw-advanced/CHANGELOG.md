@@ -2,6 +2,11 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 4.9.3 (2026-11-30)
+
+- Fixed: moving the opacity slider in the grid color picker froze the page. The 4.9.2 grid color fix re-applied the color whenever the grid's color did not match the picked one. The grid stores opacity in 1/255 steps (0.5 comes back as 0.50196), so a see-through color never matched and the widget kept re-applying it without end. Colors are now compared the way the grid stores them, the widget no longer answers its own change events, and it gives up after three tries. Found by Jeffrey Thompson.
+- The custom grid color is now written to `gridColor` only. Checked on the live component: setting `customColor` from code does not change the grid; setting `gridColor` does, and the component updates its theme and `customColor` itself.
+
 ## 4.9.2 (2026-11-30)
 
 - Fixed: the custom grid color did not reach the grid. The color button showed the picked color while the grid stayed pink. The grid is drawn with the grid controls' `gridColor`; the widget only set `customColor`, which the component copies to `gridColor` when its theme changes, not when it is set from code. So the grid kept the color it had when the theme switched to Custom. The widget now sets both. Broken since the move to the `arcgis-grid-controls` component in 4.7.0. Found by Jeffrey Thompson.
