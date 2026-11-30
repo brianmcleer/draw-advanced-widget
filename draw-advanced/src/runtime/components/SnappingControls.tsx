@@ -109,6 +109,31 @@ export const SnappingControls = (props: SnappingControlsProps): React.ReactEleme
     // Guard against re-entrant state updates during sync
     const isSyncingRef = React.useRef(false);
 
+    // Latest custom grid color and theme, readable from event listeners.
+    const gridColorRef = React.useRef(gridColor);
+    const gridThemeRef = React.useRef(gridTheme);
+    gridColorRef.current = gridColor;
+    gridThemeRef.current = gridTheme;
+
+    const sameGridColor = (a: any, b: any): boolean => {
+        try { return !!a && !!b && a.r === b.r && a.g === b.g && a.b === b.b && a.a === b.a; } catch { return false; }
+    };
+
+    /**
+     * Push the custom grid color to the grid controls.
+     * The grid is drawn with gridColor. customColor is only what the component's own (hidden)
+     * color picker holds; the component copies it to gridColor when its theme changes, not when
+     * customColor is set from code. So writing customColor alone left the grid on whatever color
+     * it had when the theme switched to Custom (Esri's default pink), while our swatch showed
+     * the picked color. Write both.
+     */
+    const applyCustomGridColor = (target: any) => {
+        if (!target || gridThemeRef.current !== 'custom') return;
+        const wanted = new Color(gridColorRef.current);
+        if (!sameGridColor(target.customColor, wanted)) target.customColor = wanted;
+        if (!sameGridColor(target.gridColor, wanted)) target.gridColor = wanted.clone();
+    };
+
     // Generate unique IDs for accessibility associations
     const baseId = React.useId();
     const ids = {
@@ -430,9 +455,10 @@ export const SnappingControls = (props: SnappingControlsProps): React.ReactEleme
                 // view instead of looking for a parent <arcgis-map>.
                 const gridControls: any = document.createElement('arcgis-grid-controls');
                 gridControls.view = view;
-                gridControls.theme = gridTheme;
-                // the component's customColor takes a Color, not a CSS color string
+                // customColor first, so a Custom theme starts from our color (see applyCustomGridColor)
                 if (gridTheme === 'custom') gridControls.customColor = new Color(gridColor);
+                gridControls.theme = gridTheme;
+                applyCustomGridColor(gridControls);
                 const initialSnapping = props.sketchViewModel?.snappingOptions || (view as any).snappingOptions;
                 if (initialSnapping) gridControls.snappingOptions = initialSnapping;
                 gridControls.hideColorSelection = true;
@@ -529,16 +555,37 @@ export const SnappingControls = (props: SnappingControlsProps): React.ReactEleme
             vm.snappingEnabled = gridSnapEnabled;
             vm.majorLineInterval = gridMajorLineInterval;
             vm.rotateWithMap = gridRotateWithMap;
+            // customColor before theme, so switching to Custom picks up our color, then gridColor
+            // itself, which is what the grid is drawn with (see applyCustomGridColor).
+            if (gridTheme === 'custom') vm.customColor = new Color(gridColor);
             vm.theme = gridTheme;
-            if (gridTheme === 'custom') {
-                vm.customColor = new Color(gridColor);
-            }
+            applyCustomGridColor(vm);
         } catch (error) {
             console.warn('Error updating grid properties:', error);
         }
     }, [gridEnabled, gridRotation, gridSpacing, gridDynamicScale, gridSnapEnabled,
         gridMajorLineInterval, gridRotateWithMap, gridTheme, gridColor, gridSpacingMode, props.jimuMapView, gridReady]);
 
+
+    // Keep the custom grid color in place. The component applies a theme change on its own
+    // update cycle, which can land after our write and put its own color back.
+    React.useEffect(() => {
+        const vm = gridVm();
+        if (!vm || gridTheme !== 'custom') return;
+        const onPropertyChange = (evt: any) => {
+            const name = evt?.detail?.name;
+            if (name !== 'gridColor' && name !== 'theme' && name !== 'customColor') return;
+            try { applyCustomGridColor(vm); } catch (error) { console.warn('Error keeping grid color:', error); }
+        };
+        vm.addEventListener('arcgisPropertyChange', onPropertyChange);
+        const timer = setTimeout(() => {
+            try { applyCustomGridColor(vm); } catch { /* grid controls gone */ }
+        }, 150);
+        return () => {
+            clearTimeout(timer);
+            vm.removeEventListener('arcgisPropertyChange', onPropertyChange);
+        };
+    }, [gridTheme, gridColor, gridEnabled, gridReady]);
 
     // Synchronize grid snapping with SketchViewModel snapping options
     React.useEffect(() => {

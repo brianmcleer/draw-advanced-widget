@@ -2,6 +2,10 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 4.9.2 (2026-11-30)
+
+- Fixed: the custom grid color did not reach the grid. The color button showed the picked color while the grid stayed pink. The grid is drawn with the grid controls' `gridColor`; the widget only set `customColor`, which the component copies to `gridColor` when its theme changes, not when it is set from code. So the grid kept the color it had when the theme switched to Custom. The widget now sets both. Broken since the move to the `arcgis-grid-controls` component in 4.7.0. Found by Jeffrey Thompson.
+
 ## 4.9.1 (2026-11-30)
 
 From Jeffrey Thompson's review of 4.9.0.

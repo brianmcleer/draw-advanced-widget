@@ -135,6 +135,8 @@ Please report bugs, ideas, and questions on the [Esri Community blog post](https
 
 ## Changelog
 
+- 2026-11-30 v4.9.2: Fixed the custom grid color not reaching the grid (the grid stayed pink).
+
 - 2026-11-30 v4.9.1: Near Me fixes from review. No more browser alert, a "Set as Near Me location" button on the Draw tab with the other integration buttons, and the setting moved to Integrations.
 
 - 2026-11-25 v4.9.0: Snapping tolerance. A slider under Enable Snapping sets how many pixels away the pointer can be and still snap, and a new setting sets the default. Requested by Jeffrey Thompson.
