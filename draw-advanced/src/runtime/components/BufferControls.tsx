@@ -3,6 +3,7 @@ import defaultMessages from '../translations/default';
 import { Label, NumericInput, Select, Option, Button, Checkbox } from 'jimu-ui';
 import { ColorPicker } from 'jimu-ui/basic/color-picker';
 import { pickerStartColor, SOLID_PRESET_COLORS } from '../lib/pickerColor';
+import { useGeodesicBuffer, fallbackBufferMeters } from '../lib/bufferDistance';
 import { CollapsableCheckbox } from 'jimu-ui/advanced/setting-components';
 import GraphicsLayer from 'esri/layers/GraphicsLayer';
 import Graphic from 'esri/Graphic';
@@ -508,7 +509,7 @@ export const BufferControls: React.FC<BufferControlsProps> = ({ jimuMapView, ske
             try {
                 const ge: any = (geometryEngine as any).default || geometryEngine;
                 if (ge?.buffer) {
-                    const useGeodesic = sr?.isGeographic || sr?.wkid === 4326;
+                    const useGeodesic = useGeodesicBuffer(sr);
                     const linearUnit = (unit || 'meters').toLowerCase().replace(/-/g, '');
                     const result = useGeodesic
                         ? (ge.geodesicBuffer ? ge.geodesicBuffer(geometry, distance, linearUnit) : ge.buffer(geometry, distance, linearUnit, true))
@@ -521,7 +522,7 @@ export const BufferControls: React.FC<BufferControlsProps> = ({ jimuMapView, ske
 
             // FALLBACK: manual offset buffer + simplify to dissolve self-intersections.
             const distMeters = toMeters(distance, unit);
-            const manual = manualBuffer(geometry, distMeters, sr);
+            const manual = manualBuffer(geometry, fallbackBufferMeters(geometry, distMeters, sr), sr);
             return simplifyPolygonSafe(manual);
         } catch (e) {
             console.error('Buffer geometry error', e);

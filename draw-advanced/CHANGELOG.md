@@ -2,6 +2,11 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 4.9.4 (2026-12-01)
+
+- Fixed: buffers on Web Mercator maps were smaller than the distance entered. A 100 ft buffer measured about 67 ft at 48 degrees north, and about 78 ft in Grand Junction. Web Mercator stretches distances by 1 / cos(latitude), and the buffer was planar while the widget's measurements are geodesic. Buffers are now geodesic on Web Mercator and geographic maps, and the fallback buffer is scaled to the latitude. Maps in a local projection (State Plane, UTM) were not affected. Reported by Kevin Hitchcock.
+- Existing buffers keep their old size until they are redrawn or their distance is changed.
+
 ## 4.9.3 (2026-11-30)
 
 - Fixed: moving the opacity slider in the grid color picker froze the page. The 4.9.2 grid color fix re-applied the color whenever the grid's color did not match the picked one. The grid stores opacity in 1/255 steps (0.5 comes back as 0.50196), so a see-through color never matched and the widget kept re-applying it without end. Colors are now compared the way the grid stores them, the widget no longer answers its own change events, and it gives up after three tries. Found by Jeffrey Thompson.

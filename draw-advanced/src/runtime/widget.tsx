@@ -26,6 +26,7 @@ import { InputUnit } from 'jimu-ui/advanced/style-setting-components';
 import { ColorPicker } from 'jimu-ui/basic/color-picker';
 import { isClearColor, pickerStartColor, SOLID_PRESET_COLORS } from './lib/pickerColor';
 import { appHasNearMe, canBeNearMeLocation, sendToNearMe, refreshNearMeAfterEdit } from './lib/nearMe';
+import { useGeodesicBuffer, fallbackBufferMeters } from './lib/bufferDistance';
 import Color from 'esri/Color';
 import GraphicsLayer from 'esri/layers/GraphicsLayer';
 import Graphic from 'esri/Graphic';
@@ -1374,7 +1375,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 				const ge: any = (geometryEngine as any).default || geometryEngine;
 				if (ge?.buffer) {
 					const sr = view.spatialReference;
-					const useGeodesic = sr?.isGeographic || sr?.wkid === 4326;
+					const useGeodesic = useGeodesicBuffer(sr);
 					const linearUnit = (unit || 'meters').toLowerCase().replace(/-/g, '');
 					const result = useGeodesic
 						? (ge.geodesicBuffer ? ge.geodesicBuffer(geometry, distance, linearUnit) : ge.buffer(geometry, distance, linearUnit, true))
@@ -1384,7 +1385,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 			} catch (engineErr) {
 				console.warn('createBufferGeometry: geometryEngine failed, using manual fallback', engineErr);
 			}
-			return manualBufferGeometry(geometry, bufferToMeters(distance, unit), view.spatialReference);
+			return manualBufferGeometry(geometry, fallbackBufferMeters(geometry, bufferToMeters(distance, unit), view.spatialReference), view.spatialReference);
 		} catch (e) {
 			console.error('Buffer geometry error', e);
 			return null;

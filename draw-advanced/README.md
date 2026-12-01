@@ -135,6 +135,8 @@ Please report bugs, ideas, and questions on the [Esri Community blog post](https
 
 ## Changelog
 
+- 2026-12-01 v4.9.4: Buffers on Web Mercator maps now match the distance entered (they were too small, more so farther north).
+
 - 2026-11-30 v4.9.3: Fixed a page freeze when the opacity slider was used in the grid color picker.
 
 - 2026-11-30 v4.9.2: Fixed the custom grid color not reaching the grid (the grid stayed pink).

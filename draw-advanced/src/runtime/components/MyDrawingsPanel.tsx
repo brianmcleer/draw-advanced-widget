@@ -1,5 +1,6 @@
 import { React } from 'jimu-core';
 import { appHasNearMe, canBeNearMeLocation, sendToNearMe } from '../lib/nearMe';
+import { useGeodesicBuffer, fallbackBufferMeters } from '../lib/bufferDistance';
 import defaultMessages from '../translations/default';
 const { useState, useEffect, useRef } = React as any;
 import { Button, TextInput, NumericInput, Switch, Slider, Label, AdvancedButtonGroup, Select, Option, Popper } from 'jimu-ui';
@@ -4326,7 +4327,7 @@ export class MyDrawingsPanel extends React.PureComponent<MyDrawingsPanelProps, M
             try {
                 const ge: any = (geometryEngine as any).default || geometryEngine;
                 if (ge?.buffer) {
-                    const useGeodesic = sr?.isGeographic || sr?.wkid === 4326;
+                    const useGeodesic = useGeodesicBuffer(sr);
                     const linearUnit = (unit || 'meters').toLowerCase().replace(/-/g, '');
                     const result = useGeodesic
                         ? (ge.geodesicBuffer ? ge.geodesicBuffer(geometry, distance, linearUnit) : ge.buffer(geometry, distance, linearUnit, true))
@@ -4338,7 +4339,7 @@ export class MyDrawingsPanel extends React.PureComponent<MyDrawingsPanelProps, M
             }
 
             // FALLBACK: manual offset buffer, then simplify to dissolve self-intersections.
-            const manual = _mdpManualBuffer(geometry, _mdpToMeters(distance, unit), sr);
+            const manual = _mdpManualBuffer(geometry, fallbackBufferMeters(geometry, _mdpToMeters(distance, unit), sr), sr);
             if (!manual) console.warn('Manual buffer returned null for:', geometry?.type);
             return _mdpSimplifyPolygonSafe(manual);
         } catch (error) {
