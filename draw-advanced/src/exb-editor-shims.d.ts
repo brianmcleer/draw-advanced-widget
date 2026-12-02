@@ -184,6 +184,7 @@ declare module 'jimu-core' {
   export const DataSourceManager: any;
   export const DataActionManager: any;
   export const DataLevel: any;
+  export type DataRecordSet = any;
   export const DataSourceTypes: any;
   export const SessionManager: any;
   export const portalUrlUtils: any;

@@ -2,6 +2,10 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 4.9.5 (2026-12-02)
+
+- Fixed three type-check errors in `src/runtime/lib/nearMe.ts` when building against Esri's full jimu-core types. The record list sent to Near Me was inferred with `type: string` instead of the `'selected'` literal that `DataRecordSet` requires. It is now typed as `DataRecordSet[]`. No change in behavior. Reported by Nicholas Cramer (issue #12).
+
 ## 4.9.4 (2026-12-01)
 
 - Fixed: buffers on Web Mercator maps were smaller than the distance entered. A 100 ft buffer measured about 67 ft at 48 degrees north, and about 78 ft in Grand Junction. Web Mercator stretches distances by 1 / cos(latitude), and the buffer was planar while the widget's measurements are geodesic. Buffers are now geodesic on Web Mercator and geographic maps, and the fallback buffer is scaled to the latitude. Maps in a local projection (State Plane, UTM) were not affected. Reported by Kevin Hitchcock.

@@ -7,6 +7,7 @@
 // the app config. Used by the Draw tab button and by the button on each drawing in
 // My Drawings, so both behave the same.
 import { DataSourceManager, DataActionManager, DataLevel, DataSourceTypes, Immutable, getAppStore } from 'jimu-core'
+import type { DataRecordSet } from 'jimu-core'
 import Graphic from 'esri/Graphic'
 import Polygon from 'esri/geometry/Polygon'
 
@@ -111,8 +112,9 @@ export const sendToNearMe = async (
   const record = dataSource.buildRecord(feature)
   dataSource.setSourceRecords([record])
 
-  const dataSets = [{ dataSource, records: [record], name, label: name, type: 'selected' }]
-  const level = (DataLevel && DataLevel.Records) || 'RECORDS'
+  // Typed as DataRecordSet so 'selected' stays the literal jimu expects, not a plain string
+  const dataSets: DataRecordSet[] = [{ dataSource, records: [record], name, label: name, type: 'selected' }]
+  const level = DataLevel.Records
   const actionManager = DataActionManager.getInstance()
   const nearMeIds = getNearMeWidgetIds()
   const findActions = async (): Promise<any[]> => {

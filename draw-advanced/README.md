@@ -135,6 +135,8 @@ Please report bugs, ideas, and questions on the [Esri Community blog post](https
 
 ## Changelog
 
+- 2026-12-02 v4.9.5: Fixed Near Me type-check errors against Esri's full jimu-core types (issue #12). No change in behavior.
+
 - 2026-12-01 v4.9.4: Buffers on Web Mercator maps now match the distance entered (they were too small, more so farther north).
 
 - 2026-11-30 v4.9.3: Fixed a page freeze when the opacity slider was used in the grid color picker.
