@@ -165,7 +165,7 @@ System.register([], function (e) {
         settingCreateBufferZonesAroundDrawnFeatures: "Ustvarite varovalne pasove okoli potegnjenih funkcij.",
         settingDefaultOpacity: "Privzeta motnost (%)",
         settingUndoRedo: "Razveljavi / Obnovi",
-        settingUndoAndRedoButtonsDuringActive: "Razveljavi in popravi gumbe med aktivnim risanjem.",
+        settingUndoAndRedoButtonsDuringActive: "Undo and Redo buttons under the drawing buttons on the Draw tab. Each click steps back or forward one action: a shape drawn, a move or reshape, or a delete. Changes made on the My Drawings tab are not undone.",
         settingCopyFromMap: "Kopiraj z zemljevida",
         settingCopyFeaturesFromMapLayersInto: "Kopiraj lastnosti iz plasti zemljevida v risbe. Vključuje en klik, večizberi in prostorske načine izbire.",
         settingEnableMyDrawings: "Omogoči moje risbe",

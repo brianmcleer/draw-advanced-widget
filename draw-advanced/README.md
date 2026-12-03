@@ -135,6 +135,8 @@ Please report bugs, ideas, and questions on the [Esri Community blog post](https
 
 ## Changelog
 
+- 2026-12-03 v4.10.0: Draw tab Undo and Redo rebuilt. Always shown under the drawing buttons; each click steps back or forward one action (a shape drawn, a move or reshape, or a delete). My Drawings is not affected.
+
 - 2026-12-02 v4.9.5: Fixed Near Me type-check errors against Esri's full jimu-core types (issue #12). No change in behavior.
 
 - 2026-12-01 v4.9.4: Buffers on Web Mercator maps now match the distance entered (they were too small, more so farther north).

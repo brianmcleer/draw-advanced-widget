@@ -714,6 +714,16 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 			return;
 		}
 
+		// Draw tab Undo/Redo never reaches into My Drawings: remember the drawings on the way
+		// out, and if anything changed there by the time the user comes back, drop the history.
+		if (nextTab === 'mydrawings' && this.state.activeTab === 'draw') {
+			this._urTabFingerprint = this._urFingerprint();
+		} else if (nextTab === 'draw' && this._urTabFingerprint !== null) {
+			if (this._urFingerprint() !== this._urTabFingerprint) this._urClear();
+			this._urTabFingerprint = null;
+			this._urSetBaseline();
+		}
+
 		// Deactivate copy mode and close layer dropdown when switching tabs
 		if (this.state.copyModeActive) {
 			this.deactivateCopyMode();
@@ -2010,6 +2020,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 			merge: on('enableMyDrawings') && on('enableMyDrawingsMerge'),
 			duplicate: on('enableMyDrawings') && on('enableMyDrawingsDuplicate'),
 			zoomTo: on('enableMyDrawings') && on('enableMyDrawingsZoomTo'),
+			undoRedo: on('enableUndoRedo'),
 			nearMe: on('enableMyDrawingsNearMe') && this.appHasNearMeWidget()
 		};
 	};
@@ -4679,6 +4690,8 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 
 	componentWillUnmount() {
 		this._unmounted = true;
+		if (this._urTimer) { clearTimeout(this._urTimer); this._urTimer = null; }
+		if (this._urApplyTimer) { clearTimeout(this._urApplyTimer); this._urApplyTimer = null; }
 		// Clean up measurement update timeouts
 		if (this._measurementUpdateTimeout) {
 			clearTimeout(this._measurementUpdateTimeout);
@@ -4949,6 +4962,8 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 				this._viewHandles.push(this.sketchViewModel.on('create', this.svmGraCreate));
 				this._viewHandles.push(this.sketchViewModel.on('update', this.svmGraUpdate));
 				this._viewHandles.push(this.sketchViewModel.on('update', this.nearMeFollowEdit));
+				this._viewHandles.push(this.sketchViewModel.on('create', this._urTrackCreate));
+				this._viewHandles.push(this.sketchViewModel.on('update', this._urTrackEdit));
 
 				//console.log('✅ SketchViewModel fully initialized and ready');
 			} catch (error) {
@@ -5361,6 +5376,11 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 					}
 				})
 			);
+
+			// Draw tab Undo/Redo: watch the layer for drawings added or removed (new map, fresh history)
+			this._urClear();
+			this._urSetBaseline();
+			this._viewHandles.push(this.drawLayer.graphics.on("change", this._urOnLayerChange));
 
 			//console.log('✅ Enhanced event handlers configured successfully');
 
@@ -6478,7 +6498,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 	};
 
 	private _curveHintText = (): string => this._capAfterColons(this._curveHintRaw());
-	private _updateCurveHint = () => { this.setState({ curveHint: this._curveHintText() }); };
+	private _updateCurveHint = () => { this.setState({ curveHint: this._curveHintText() }, () => this._urRefresh()); };
 
 	private _activateCurveCapture = (view: any) => {
 		this._deactivateCurveHandles();
@@ -7294,11 +7314,8 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 				return;
 			}
 
-			// Update undo/redo availability in state
-			this.setState({
-				canUndo: this.sketchViewModel.canUndo(),
-				canRedo: this.sketchViewModel.canRedo()
-			});
+			// Update undo/redo availability (sketch vertex steps plus the Draw tab history)
+			this._urRefresh();
 
 			if (evt.state === 'start') {
 				if (evt.graphics) {
@@ -7817,41 +7834,342 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 		}
 	};
 
-	drawUndoBtnClick = () => {
-		if (!this.sketchViewModel || !this.sketchViewModel.view) {
-			console.warn('SketchViewModel not available for undo');
-			return;
-		}
+	// ============================================================================
+	// Draw tab Undo / Redo
+	// ----------------------------------------------------------------------------
+	// One click steps back or forward one action made on the Draw tab: a shape drawn
+	// (any tool, text included), a move or reshape, or a delete (Clear selected,
+	// Clear All, Delete key). While a shape is still being drawn or edited, the
+	// sketch's own vertex undo runs first, so each click also takes back one point.
+	//
+	// How it works:
+	// - Shapes added or removed are found by comparing the drawing layer before and
+	//   after each burst of changes (a short debounce), keyed on uniqueId. That
+	//   catches every way a shape gets in or out without hooking each tool.
+	// - A shape's measurement labels and buffer travel with it, so Undo of a delete
+	//   puts them back too, and the buffer keeps following the shape.
+	// - Moves and reshapes are taken from the SketchViewModel update session
+	//   (geometry and symbol before and after).
+	// - Nothing done on the My Drawings tab is recorded. If anything changes there,
+	//   the Draw tab history is cleared, so Undo can never overwrite it.
+	// ============================================================================
 
-		try {
-			if (this.sketchViewModel.canUndo()) {
-				this.sketchViewModel.undo();
+	private _ur: { undo: any[], redo: any[] } = { undo: [], redo: [] };
+	private _urBaseline: Map<string, any> = new Map();
+	private _urTimer: any = null;
+	private _urApplying = false;
+	private _urApplyTimer: any = null;
+	private readonly _urSessionStart = Date.now();
+	private _urEditStart: Map<string, any> = new Map();
+	private _urTabFingerprint: string | null = null;
+	private static readonly UR_MAX_STEPS = 50;
+
+	/** A drawing the user made, not a label, buffer, preview, handle or selection overlay. */
+	private _urIsMain = (g: any): boolean => {
+		const a = g?.attributes;
+		return !!a && a.isDrawing === true && !!a.uniqueId &&
+			!a.isMeasurementLabel && !a.isBuffer && !a.isBufferDrawing && !a.isPreviewBuffer &&
+			!a.hideFromList && !a.isDragHandle && !g._selectionOverlay && !g.measureParent;
+	};
+
+	/** Labels and buffers that belong to each drawing, keyed on the drawing's uniqueId. */
+	private _urExtrasIndex = (all: any[]): Map<string, any[]> => {
+		const idx = new Map<string, Set<any>>();
+		const put = (uid: string, g: any) => {
+			if (!uid || !g || g._selectionOverlay || g.attributes?.isPreviewBuffer || g.attributes?.isDragHandle) return;
+			if (!idx.has(uid)) idx.set(uid, new Set());
+			idx.get(uid).add(g);
+		};
+		const inLayer = new Set(all);
+		for (const g of all) {
+			if (this._urIsMain(g)) {
+				const uid = g.attributes.uniqueId;
+				if (g.bufferGraphic && inLayer.has(g.bufferGraphic)) put(uid, g.bufferGraphic);
+				if (g.measure?.graphic && inLayer.has(g.measure.graphic)) put(uid, g.measure.graphic);
+				const seg = g.attributes?.relatedSegmentLabels;
+				if (Array.isArray(seg)) seg.forEach((l: any) => { if (inLayer.has(l)) put(uid, l); });
+				continue;
 			}
-			this.setState({
-				canUndo: this.sketchViewModel.canUndo(),
-				canRedo: this.sketchViewModel.canRedo()
+			const pid = g.attributes?.parentGraphicId || g.attributes?.parentId || g.attributes?.sourceGraphicId || g.measureParent?.attributes?.uniqueId;
+			if (pid) put(pid, g);
+		}
+		const out = new Map<string, any[]>();
+		idx.forEach((set, uid) => out.set(uid, Array.from(set)));
+		return out;
+	};
+
+	/** Every drawing in the layer now, with its position, labels, buffer and linked properties. */
+	private _urCapture = (): Map<string, any> => {
+		const map = new Map<string, any>();
+		if (!this.drawLayer) return map;
+		const all = this.drawLayer.graphics.toArray();
+		const extras = this._urExtrasIndex(all);
+		all.forEach((g: any, index: number) => {
+			if (!this._urIsMain(g)) return;
+			const uid = g.attributes.uniqueId;
+			map.set(uid, {
+				uid, graphic: g, index,
+				extras: extras.get(uid) || [],
+				props: { bufferGraphic: g.bufferGraphic || null, bufferSettings: g.bufferSettings || null, measure: g.measure || null }
 			});
+		});
+		return map;
+	};
+
+	private _urSetBaseline = () => { this._urBaseline = this._urCapture(); };
+
+	private _urClear = () => {
+		this._ur = { undo: [], redo: [] };
+		this._urEditStart.clear();
+		this._urRefresh();
+	};
+
+	/** Recompute whether Undo and Redo can do anything right now. */
+	private _urRefresh = () => {
+		if (this._unmounted) return;
+		let svmUndo = false, svmRedo = false;
+		try {
+			const svm: any = this.sketchViewModel;
+			if (svm && svm.state === 'active') { svmUndo = !!svm.canUndo(); svmRedo = !!svm.canRedo(); }
+		} catch { /* sketch not ready */ }
+		const curvePoint = !!this.state.curveToolActive && this._curvePathStart !== null;
+		const canUndo = svmUndo || curvePoint || this._ur.undo.length > 0;
+		const canRedo = svmRedo || this._ur.redo.length > 0;
+		if (canUndo !== this.state.canUndo || canRedo !== this.state.canRedo) this.setState({ canUndo, canRedo });
+	};
+
+	private _urPush = (op: any) => {
+		this._ur.undo.push(op);
+		if (this._ur.undo.length > (Widget as any).UR_MAX_STEPS) this._ur.undo.shift();
+		this._ur.redo = [];
+		this._urRefresh();
+	};
+
+	/** Any change to the drawing layer: wait for the burst to settle, then compare. */
+	private _urOnLayerChange = () => {
+		if (this._urApplying) return;
+		if (this._urTimer) clearTimeout(this._urTimer);
+		this._urTimer = setTimeout(this._urFinalize, 350);
+	};
+
+	private _urFinalize = () => {
+		this._urTimer = null;
+		if (!this.drawLayer || this._urApplying || this._unmounted) return;
+		const before = this._urBaseline;
+		const now = this._urCapture();
+		this._urBaseline = now;
+		const added: any[] = [];
+		const removed: any[] = [];
+		now.forEach((rec, uid) => { if (!before.has(uid)) added.push(rec); });
+		before.forEach((rec, uid) => { if (!now.has(uid)) removed.push(rec); });
+		if (added.length === 0 && removed.length === 0) return;
+
+		// Changes made on the My Drawings tab are never recorded, and they make the
+		// Draw tab history unsafe to replay, so it is cleared.
+		if (this.state.activeTab !== 'draw') { this._urClear(); return; }
+
+		// Drawings put back from a saved session are not something the user just did.
+		const madeNow = added.filter(r => Number(r.graphic?.attributes?.createdDate) >= this._urSessionStart);
+		if (madeNow.length === 0 && removed.length === 0) return;
+		this._urPush({ kind: 'struct', added: madeNow, removed });
+	};
+
+	private _urSnap = (g: any) => {
+		const geomKey = (() => { try { return JSON.stringify(g.geometry?.toJSON?.() ?? null); } catch { return ''; } })();
+		const symKey = (() => { try { return JSON.stringify(g.symbol?.toJSON?.() ?? null); } catch { return ''; } })();
+		return {
+			geometry: g.geometry?.clone ? g.geometry.clone() : g.geometry,
+			symbol: g.symbol?.clone ? g.symbol.clone() : g.symbol,
+			geomKey, key: geomKey + '|' + symKey
+		};
+	};
+
+	/** SketchViewModel 'create': keeps the buttons current as points are added. */
+	private _urTrackCreate = () => { this._urRefresh(); };
+
+	/** SketchViewModel 'update': records a finished move or reshape as one step. */
+	private _urTrackEdit = (evt: any) => {
+		if (this._urApplying) return;
+		const mains = (evt?.graphics || []).filter((g: any) => this._urIsMain(g));
+		if (evt?.state === 'start') {
+			this._urEditStart.clear();
+			mains.forEach((g: any) => this._urEditStart.set(g.attributes.uniqueId, this._urSnap(g)));
+		} else if (evt?.state === 'complete') {
+			const edits: any[] = [];
+			mains.forEach((g: any) => {
+				const uid = g.attributes.uniqueId;
+				const b = this._urEditStart.get(uid);
+				if (!b) return;
+				const a = this._urSnap(g);
+				if (a.key !== b.key) edits.push({ uid, graphic: g, before: b, after: a });
+			});
+			this._urEditStart.clear();
+			if (edits.length > 0) {
+				if (this.state.activeTab !== 'draw') {
+					this._urClear();
+				} else {
+					// Typing the words of a text label right after placing it belongs to placing it:
+					// one Undo removes the label instead of first blanking its text.
+					const top = this._ur.undo[this._ur.undo.length - 1];
+					const textOnly = edits.length === 1 && edits[0].before.geomKey === edits[0].after.geomKey &&
+						(edits[0].graphic?.symbol as any)?.type === 'text';
+					const justPlaced = top && top.kind === 'struct' && top.removed.length === 0 &&
+						top.added.length === 1 && top.added[0].uid === edits[0].uid;
+					if (!(textOnly && justPlaced)) this._urPush({ kind: 'edit', edits });
+				}
+			}
+		}
+		this._urRefresh();
+	};
+
+	private _urFind = (uid: string): any =>
+		this.drawLayer?.graphics?.find((g: any) => g?.attributes?.uniqueId === uid && this._urIsMain(g)) || null;
+
+	/** Take drawings (with their labels and buffer) off the map. Returns them as they were. */
+	private _urRemoveRecs = (recs: any[]): any[] => {
+		const current = this._urCapture();
+		const out: any[] = [];
+		const toRemove: any[] = [];
+		for (const r of recs) {
+			const rec = current.get(r.uid);
+			if (!rec) continue; // already gone (deleted some other way)
+			out.push(rec);
+			toRemove.push(rec.graphic, ...rec.extras);
+			const key = r.uid + '_widget_buffer';
+			if (this._positionWatchers?.[key]) {
+				try { this._positionWatchers[key].remove(); } catch { /* already removed */ }
+				delete this._positionWatchers[key];
+			}
+		}
+		if (toRemove.length) this.drawLayer.removeMany(toRemove);
+		return out;
+	};
+
+	/** Put drawings back where they were in the layer, with their labels, buffer and buffer watcher. */
+	private _urAddRecs = (recs: any[]) => {
+		const sorted = [...recs].sort((x, y) => (x.index ?? 0) - (y.index ?? 0));
+		for (const rec of sorted) {
+			if (this._urFind(rec.uid)) continue;
+			const g = rec.graphic;
+			const count = this.drawLayer.graphics.length;
+			this.drawLayer.graphics.add(g, Math.max(0, Math.min(rec.index ?? count, count)));
+			const extras = (rec.extras || []).filter((x: any) => !this.drawLayer.graphics.includes(x));
+			if (extras.length) this.drawLayer.addMany(extras);
+			if (rec.props) {
+				if (rec.props.bufferGraphic) g.bufferGraphic = rec.props.bufferGraphic;
+				if (rec.props.bufferSettings) g.bufferSettings = rec.props.bufferSettings;
+				if (rec.props.measure) g.measure = rec.props.measure;
+			}
+			try { this.ensureBufferWatchersForSelectedGraphic(g); } catch { /* no buffer */ }
+		}
+	};
+
+	private _urApplyEdits = (edits: any[], which: 'before' | 'after') => {
+		const measuring = !!this.measureRef?.current?.isMeasurementEnabled?.();
+		for (const e of edits) {
+			const g = this._urFind(e.uid);
+			if (!g) continue;
+			const snap = e[which];
+			g.geometry = snap.geometry?.clone ? snap.geometry.clone() : snap.geometry;
+			g.symbol = snap.symbol?.clone ? snap.symbol.clone() : snap.symbol;
+			if (measuring) {
+				try { this.measureRef.current.updateMeasurementsForGraphic(g); } catch { /* labels refresh later */ }
+			}
+		}
+	};
+
+	private _urBeginApply = () => {
+		this._urApplying = true;
+		if (this._urTimer) { clearTimeout(this._urTimer); this._urTimer = null; }
+		if (this._urApplyTimer) { clearTimeout(this._urApplyTimer); this._urApplyTimer = null; }
+		// End an open selection (with nothing left to undo inside it) so the shapes are free to change.
+		// A shape still being drawn is left alone.
+		try {
+			const svm: any = this.sketchViewModel;
+			if (svm && svm.state === 'active' && svm.updateGraphics?.length) svm.cancel();
+		} catch { /* nothing selected */ }
+	};
+
+	private _urEndApply = () => {
+		try { this.clearSelectionOverlaysInDrawLayer(); } catch { /* no overlays */ }
+		try { this.handleDrawingsUpdate(this.drawLayer.graphics.toArray()); } catch (e) { console.warn('Undo/Redo save warning:', e); }
+		this.setState({ graphics: null, clearBtnTitle: this.nls('drawClear') });
+		// Let the layer's own follow-up changes (label and orphan cleanup) settle before the next comparison.
+		this._urApplyTimer = setTimeout(() => {
+			this._urApplyTimer = null;
+			this._urSetBaseline();
+			this._urApplying = false;
+			this._urRefresh();
+		}, 450);
+		this._urRefresh();
+	};
+
+	/** Called when the tab changes: history survives a look at My Drawings only if nothing changed there. */
+	private _urFingerprint = (): string => {
+		if (!this.drawLayer) return '';
+		try {
+			return this.drawLayer.graphics.toArray()
+				.filter((g: any) => this._urIsMain(g))
+				.map((g: any) => g.attributes.uniqueId + ':' + this._urSnap(g).key)
+				.sort()
+				.join('\n');
+		} catch { return ''; }
+	};
+
+	drawUndoBtnClick = () => {
+		if (!this.drawLayer) return;
+		try {
+			// Still drawing or editing a shape: take back the last point first.
+			const svm: any = this.sketchViewModel;
+			if (svm && svm.state === 'active' && svm.canUndo()) { svm.undo(); this._urRefresh(); return; }
+			const view = this.state.currentJimuMapView?.view;
+			if (this.state.curveToolActive && this._curvePathStart !== null && view) { this._undoCurvePoint(view); this._urRefresh(); return; }
+
+			const op = this._ur.undo.pop();
+			if (!op) { this._urRefresh(); return; }
+			this._urBeginApply();
+			try {
+				if (op.kind === 'edit') {
+					this._urApplyEdits(op.edits, 'before');
+				} else {
+					op.added = this._urRemoveRecs(op.added);
+					this._urAddRecs(op.removed);
+				}
+			} finally {
+				this._ur.redo.push(op);
+				this._urEndApply();
+			}
 		} catch (error) {
 			console.error('Error in drawUndoBtnClick:', error);
+			this._urApplying = false;
+			this._urRefresh();
 		}
 	}
 
 	drawRedoBtnClick = () => {
-		if (!this.sketchViewModel || !this.sketchViewModel.view) {
-			console.warn('SketchViewModel not available for redo');
-			return;
-		}
-
+		if (!this.drawLayer) return;
 		try {
-			if (this.sketchViewModel.canRedo()) {
-				this.sketchViewModel.redo();
+			const svm: any = this.sketchViewModel;
+			if (svm && svm.state === 'active' && svm.canRedo()) { svm.redo(); this._urRefresh(); return; }
+
+			const op = this._ur.redo.pop();
+			if (!op) { this._urRefresh(); return; }
+			this._urBeginApply();
+			try {
+				if (op.kind === 'edit') {
+					this._urApplyEdits(op.edits, 'after');
+				} else {
+					op.removed = this._urRemoveRecs(op.removed);
+					this._urAddRecs(op.added);
+				}
+			} finally {
+				this._ur.undo.push(op);
+				this._urEndApply();
 			}
-			this.setState({
-				canUndo: this.sketchViewModel.canUndo(),
-				canRedo: this.sketchViewModel.canRedo()
-			});
 		} catch (error) {
 			console.error('Error in drawRedoBtnClick:', error);
+			this._urApplying = false;
+			this._urRefresh();
 		}
 	}
 
@@ -8889,6 +9207,45 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 					</div>
 				</div>
 
+				{/* Undo / Redo: one step per action on the Draw tab (drawings, moves, reshapes, deletes) */}
+				{config.enableUndoRedo !== false && (
+					<div
+						className="d-flex justify-content-center mb-1"
+						style={{ gap: '4px' }}
+						role="group"
+						aria-label={this.nls('widgetUndoAndRedoActions')}
+					>
+						<Button
+							size="sm"
+							type="default"
+							onClick={this.drawUndoBtnClick}
+							disabled={!canUndo}
+							title={this.nls('drawUndoTip')}
+							aria-label={(!canUndo ? this.nls('undoLastDrawingActionNoActions') : this.nls('undoLastDrawingAction'))}
+							aria-disabled={!canUndo}
+						>
+							<span className="d-flex align-items-center">
+								<ArrowUndoOutlined aria-hidden="true" style={{ marginRight: '4px' }} />
+								{this.nls('drawUndo')}
+							</span>
+						</Button>
+						<Button
+							size="sm"
+							type="default"
+							onClick={this.drawRedoBtnClick}
+							disabled={!canRedo}
+							title={this.nls('drawRedoTip')}
+							aria-label={(!canRedo ? this.nls('redoDrawingActionNoActionsTo') : this.nls('redoDrawingAction'))}
+							aria-disabled={!canRedo}
+						>
+							<span className="d-flex align-items-center">
+								<ArrowRedoOutlined aria-hidden="true" style={{ marginRight: '4px' }} />
+								{this.nls('drawRedo')}
+							</span>
+						</Button>
+					</div>
+				)}
+
 				{/* Copy from Map - Two buttons: Copy (click-first) and Copy From (layer-first) */}
 				{config.enableCopyFromMap !== false && (
 					<div className="d-flex flex-column align-items-center mb-1" style={{ position: 'relative' }}>
@@ -9886,39 +10243,6 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 						role="toolbar"
 						aria-label={this.nls('widgetUndoRedoAndClearDrawing')}
 					>
-
-						{config.enableUndoRedo !== false && (canUndo || canRedo) && (
-							<div
-								className="d-flex gap-2"
-								role="group"
-								aria-label={this.nls('widgetUndoAndRedoActions')}
-							>
-								<Button
-									size="sm"
-									type="secondary"
-									active={undoBtnActive}
-									onClick={this.drawUndoBtnClick}
-									title={this.nls('drawUndo')}
-									disabled={!canUndo}
-									aria-label={(!canUndo ? this.nls('undoLastDrawingActionNoActions') : this.nls('undoLastDrawingAction'))}
-									aria-disabled={!canUndo}
-								>
-									<ArrowUndoOutlined aria-hidden="true" /> {this.nls('drawUndo')}
-								</Button>
-								<Button
-									size="sm"
-									type="secondary"
-									active={redoBtnActive}
-									onClick={this.drawRedoBtnClick}
-									title={this.nls('drawRedo')}
-									disabled={!canRedo}
-									aria-label={(!canRedo ? this.nls('redoDrawingActionNoActionsTo') : this.nls('redoDrawingAction'))}
-									aria-disabled={!canRedo}
-								>
-									<ArrowRedoOutlined aria-hidden="true" /> {this.nls('drawRedo')}
-								</Button>
-							</div>
-						)}
 
 						{/* Clear Button Logic */}
 						{this.state.clearBtnTitle === this.nls('drawClear') ? (

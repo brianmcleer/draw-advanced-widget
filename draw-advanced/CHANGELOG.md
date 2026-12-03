@@ -2,6 +2,15 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 4.10.0 (2026-12-03)
+
+- Fixed: the Draw tab Undo and Redo buttons were hit or miss and then disappeared. They only used the sketch's own undo, which works only while a shape is still being drawn or edited, and the buttons were hidden whenever that had nothing to offer, which was most of the time.
+- Added: Undo and Redo now sit under the drawing buttons on the Draw tab and are always shown (greyed out when there is nothing to undo or redo). Each click steps back or forward one action: a shape drawn with any tool (point, line, area, rectangle, circle, triangle, curve, text, or a shape copied from a map layer), a move or reshape, or a delete (Clear selected, Clear All, Delete key). While a shape is still being drawn or edited, Undo takes back the last point first.
+- A shape's measurement labels and buffer come back with it, and the buffer keeps following the shape.
+- My Drawings is not affected. Nothing done on the My Drawings tab is recorded, and if anything changes there, the Draw tab history is cleared so Undo can never overwrite it. Up to 50 steps are kept.
+- Placing a text label and typing its words count as one step.
+- Help guide and the Undo / Redo setting description updated. New strings are English only until the next exb-i18n-kit sync.
+
 ## 4.9.5 (2026-12-02)
 
 - Fixed three type-check errors in `src/runtime/lib/nearMe.ts` when building against Esri's full jimu-core types. The record list sent to Near Me was inferred with `type: string` instead of the `'selected'` literal that `DataRecordSet` requires. It is now typed as `DataRecordSet[]`. No change in behavior. Reported by Nicholas Cramer (issue #12).

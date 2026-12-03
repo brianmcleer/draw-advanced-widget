@@ -165,7 +165,7 @@ System.register([], function (e) {
         settingCreateBufferZonesAroundDrawnFeatures: "Luo puskurivyöhykkeitä piirrettyjen ominaisuuksien ympärille.",
         settingDefaultOpacity: "Oletus Opacity (%)",
         settingUndoRedo: "Peru / Tee uudelleen",
-        settingUndoAndRedoButtonsDuringActive: "Peru ja redo-painikkeet aktiivisen piirroksen aikana.",
+        settingUndoAndRedoButtonsDuringActive: "Undo and Redo buttons under the drawing buttons on the Draw tab. Each click steps back or forward one action: a shape drawn, a move or reshape, or a delete. Changes made on the My Drawings tab are not undone.",
         settingCopyFromMap: "Kopioi kartalta",
         settingCopyFeaturesFromMapLayersInto: "Kopioi ominaisuudet karttakerroksista piirustuksiin. Sisältää yhden napsautuksen, monivalinta- ja tilavalintatilan.",
         settingEnableMyDrawings: "Käytä piirustuksiani",

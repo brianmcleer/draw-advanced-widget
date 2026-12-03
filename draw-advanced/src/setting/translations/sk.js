@@ -165,7 +165,7 @@ System.register([], function (e) {
         settingCreateBufferZonesAroundDrawnFeatures: "Vytvoriť nárazníkové zóny okolo kreslených prvkov.",
         settingDefaultOpacity: "Štandardná priehľadnosť (%)",
         settingUndoRedo: "Undo / Redo",
-        settingUndoAndRedoButtonsDuringActive: "Undo a redo tlačidlá počas aktívneho kreslenia.",
+        settingUndoAndRedoButtonsDuringActive: "Undo and Redo buttons under the drawing buttons on the Draw tab. Each click steps back or forward one action: a shape drawn, a move or reshape, or a delete. Changes made on the My Drawings tab are not undone.",
         settingCopyFromMap: "Kopírovať z mapy",
         settingCopyFeaturesFromMapLayersInto: "Kopírovať funkcie z mapových vrstiev do výkresov. Zahŕňa jedno kliknutie, multi-select a režimy priestorového výberu.",
         settingEnableMyDrawings: "Povoliť moje výkresy",

@@ -165,7 +165,7 @@ System.register([], function (e) {
         settingCreateBufferZonesAroundDrawnFeatures: "Napravi tampon zone oko iscrtanih osobina.",
         settingDefaultOpacity: "Uobičajena neprozirnost (%)",
         settingUndoRedo: "Poništi / Ponovi",
-        settingUndoAndRedoButtonsDuringActive: "Poništi i ponovi dugmad tokom aktivnog crtanja.",
+        settingUndoAndRedoButtonsDuringActive: "Undo and Redo buttons under the drawing buttons on the Draw tab. Each click steps back or forward one action: a shape drawn, a move or reshape, or a delete. Changes made on the My Drawings tab are not undone.",
         settingCopyFromMap: "Kopiraj iz mape",
         settingCopyFeaturesFromMapLayersInto: "Kopiraj osobine iz slojeva mape u crteže. Uključuje jedan klik, multi-select i modove prostornog odabira.",
         settingEnableMyDrawings: "Omogući moje crteže",

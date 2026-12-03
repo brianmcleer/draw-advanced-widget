@@ -180,7 +180,7 @@ export default {
   settingCreateBufferZonesAroundDrawnFeatures: 'Create buffer zones around drawn features.',
   settingDefaultOpacity: 'Default Opacity (%)',
   settingUndoRedo: 'Undo / Redo',
-  settingUndoAndRedoButtonsDuringActive: 'Undo and redo buttons during active drawing.',
+  settingUndoAndRedoButtonsDuringActive: 'Undo and Redo buttons under the drawing buttons on the Draw tab. Each click steps back or forward one action: a shape drawn, a move or reshape, or a delete. Changes made on the My Drawings tab are not undone.',
   settingCopyFromMap: 'Copy from Map',
   settingCopyFeaturesFromMapLayersInto: 'Copy features from map layers into drawings. Includes single click, multi-select, and spatial selection modes.',
   settingEnableMyDrawings: 'Enable My Drawings',

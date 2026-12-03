@@ -165,7 +165,7 @@ System.register([], function (e) {
         settingCreateBufferZonesAroundDrawnFeatures: "Skapa buffertzoner runt dragna funktioner.",
         settingDefaultOpacity: "Standard Opacity (%)",
         settingUndoRedo: "Undo / Redo",
-        settingUndoAndRedoButtonsDuringActive: "Undo och redo knappar under aktiv ritning.",
+        settingUndoAndRedoButtonsDuringActive: "Undo and Redo buttons under the drawing buttons on the Draw tab. Each click steps back or forward one action: a shape drawn, a move or reshape, or a delete. Changes made on the My Drawings tab are not undone.",
         settingCopyFromMap: "Kopiera från Map",
         settingCopyFeaturesFromMapLayersInto: "Kopiera funktioner från kartlager till ritningar. Inkluderar single click, multi-select och rumsliga vallägen.",
         settingEnableMyDrawings: "Aktivera mina ritningar",

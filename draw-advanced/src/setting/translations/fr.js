@@ -165,7 +165,7 @@ System.register([], function (e) {
         settingCreateBufferZonesAroundDrawnFeatures: "Créer des zones tampons autour des fonctionnalités dessinées.",
         settingDefaultOpacity: "Opacité par défaut (%)",
         settingUndoRedo: "Annuler / refaire",
-        settingUndoAndRedoButtonsDuringActive: "Annuler et refaire les boutons pendant le dessin actif.",
+        settingUndoAndRedoButtonsDuringActive: "Undo and Redo buttons under the drawing buttons on the Draw tab. Each click steps back or forward one action: a shape drawn, a move or reshape, or a delete. Changes made on the My Drawings tab are not undone.",
         settingCopyFromMap: "Copier depuis la carte",
         settingCopyFeaturesFromMapLayersInto: "Copier les éléments des couches de carte en dessins. Comprend des modes de sélection en simple clic, multi-sélection et spatiale.",
         settingEnableMyDrawings: "Activer mes dessins",

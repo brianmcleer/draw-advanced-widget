@@ -165,7 +165,7 @@ System.register([], function (e) {
         settingCreateBufferZonesAroundDrawnFeatures: "Δημιουργήστε ζώνες προστασίας γύρω από σχεδιασμένα χαρακτηριστικά.",
         settingDefaultOpacity: "Προκαθορισμένη Αδιαφάνεια (%)",
         settingUndoRedo: "Αναίρεση / Επανάληψη",
-        settingUndoAndRedoButtonsDuringActive: "Αναίρεση και επαναφορά κουμπιών κατά την ενεργό σχεδίαση.",
+        settingUndoAndRedoButtonsDuringActive: "Undo and Redo buttons under the drawing buttons on the Draw tab. Each click steps back or forward one action: a shape drawn, a move or reshape, or a delete. Changes made on the My Drawings tab are not undone.",
         settingCopyFromMap: "Αντιγραφή από τον χάρτη",
         settingCopyFeaturesFromMapLayersInto: "Αντιγραφή χαρακτηριστικών από στρώματα χάρτη σε σχέδια. Περιλαμβάνει ένα μόνο κλικ, multi-επιλογή, και λειτουργίες χωρικής επιλογής.",
         settingEnableMyDrawings: "Ενεργοποίηση των σχεδίων μου",

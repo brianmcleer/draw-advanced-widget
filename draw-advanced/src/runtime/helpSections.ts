@@ -24,6 +24,7 @@ export interface HelpFeatures {
   duplicate: boolean
   zoomTo: boolean
   nearMe: boolean
+  undoRedo: boolean
 }
 
 type T = (id: string, values?: Record<string, any>) => string
@@ -57,6 +58,7 @@ export function buildHelpSections (t: T, f: HelpFeatures): HelpSection[] {
       body: [
         t('helpDrawFinish'),
         t('helpDrawCancel'),
+        ...when(f.undoRedo, 'helpDrawUndo'),
         ...when(f.textTool, 'helpDrawText'),
         ...when(f.freehandTools, 'helpDrawFreehand'),
         ...when(f.curveTools, 'helpDrawCurves'),

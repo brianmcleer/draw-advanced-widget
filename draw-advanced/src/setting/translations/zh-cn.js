@@ -165,7 +165,7 @@ System.register([], function (e) {
         settingCreateBufferZonesAroundDrawnFeatures: "在绘图的特性周围创建缓冲区。",
         settingDefaultOpacity: "默认不透明度(%)",
         settingUndoRedo: "撤销/ 重做",
-        settingUndoAndRedoButtonsDuringActive: "正在绘制时撤消和重做按钮 。",
+        settingUndoAndRedoButtonsDuringActive: "Undo and Redo buttons under the drawing buttons on the Draw tab. Each click steps back or forward one action: a shape drawn, a move or reshape, or a delete. Changes made on the My Drawings tab are not undone.",
         settingCopyFromMap: "从地图复制",
         settingCopyFeaturesFromMapLayersInto: "从地图层复制特性为绘图 。 包括单击、多选择和空间选择模式。",
         settingEnableMyDrawings: "启用我的绘图",
