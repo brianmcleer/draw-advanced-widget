@@ -209195,8 +209195,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -209919,11 +209919,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "أزرار الغائبة و الرجعية أثناء الرسم النشط"
-            },
             "settingCopyFromMap": {
               "t": "نسخة من خريطة",
               "src": "machine",
@@ -210280,8 +210275,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -211004,11 +210999,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Разгъване и рестартиране на бутоните по време на активната рисунка."
-            },
             "settingCopyFromMap": {
               "t": "Копиране от картата",
               "src": "machine",
@@ -211365,8 +211355,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -212089,11 +212079,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Poništi i ponovi dugmad tokom aktivnog crtanja."
-            },
             "settingCopyFromMap": {
               "t": "Kopiraj iz mape",
               "src": "machine",
@@ -212450,8 +212435,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 217,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -213174,11 +213159,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Desfés i refer botons durant el dibuix actiu."
-            },
             "settingCopyFromMap": {
               "t": "Copia del mapa",
               "src": "machine",
@@ -213555,8 +213535,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 215,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -214279,11 +214259,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Odstranit a předělat tlačítka při aktivním kreslení."
-            },
             "settingCopyFromMap": {
               "t": "Kopírovat z mapy",
               "src": "machine",
@@ -214650,8 +214625,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 217,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -215389,11 +215364,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Fortryd og gentag knapper under aktiv tegning."
-            },
             "settingCopyFromMap": {
               "t": "Kopiér fra kort",
               "src": "machine",
@@ -215755,8 +215725,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 216,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -216479,11 +216449,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Undo- und Redo-Tasten während des aktiven Zeichnens."
-            },
             "settingCopyFromMap": {
               "t": "Kopieren von Map",
               "src": "machine",
@@ -216855,8 +216820,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -217579,11 +217544,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Αναίρεση και επαναφορά κουμπιών κατά την ενεργό σχεδίαση."
-            },
             "settingCopyFromMap": {
               "t": "Αντιγραφή από τον χάρτη",
               "src": "machine",
@@ -217940,8 +217900,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 214,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -218664,11 +218624,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Deshacer y rehacer botones durante el dibujo activo."
-            },
             "settingCopyFromMap": {
               "t": "Copiado en el mapa",
               "src": "machine",
@@ -219030,8 +218985,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -219754,11 +219709,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Nuppude tagasivõtmine ja uuesti tegemine aktiivse joonistamise ajal."
-            },
             "settingCopyFromMap": {
               "t": "Kopeeri kaardilt",
               "src": "machine",
@@ -220115,8 +220065,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -220839,11 +220789,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Peru ja redo-painikkeet aktiivisen piirroksen aikana."
-            },
             "settingCopyFromMap": {
               "t": "Kopioi kartalta",
               "src": "machine",
@@ -221200,8 +221145,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 219,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -221929,11 +221874,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Annuler et refaire les boutons pendant le dessin actif."
-            },
             "settingCopyFromMap": {
               "t": "Copier depuis la carte",
               "src": "machine",
@@ -222315,8 +222255,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -223039,11 +222979,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "כפתורי Undo ו-Redo במהלך ציור פעיל."
-            },
             "settingCopyFromMap": {
               "t": "העתק ממפה",
               "src": "machine",
@@ -223400,8 +223335,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -224124,11 +224059,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Poništiti i ponoviti tipke tijekom aktivnog crtanja."
-            },
             "settingCopyFromMap": {
               "t": "Kopiraj s mape",
               "src": "machine",
@@ -224485,8 +224415,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 214,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -225214,11 +225144,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "A gombok eltávolítása és újraindítása aktív rajzolás közben."
-            },
             "settingCopyFromMap": {
               "t": "Másolás a térképről",
               "src": "machine",
@@ -225575,8 +225500,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 216,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -226309,11 +226234,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Batalkan dan redo tombol selama menggambar aktif."
-            },
             "settingCopyFromMap": {
               "t": "Salin dari Peta",
               "src": "machine",
@@ -226675,8 +226595,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 214,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -227399,11 +227319,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Pulsanti di indo e rosso durante il disegno attivo."
-            },
             "settingCopyFromMap": {
               "t": "Copia dalla mappa",
               "src": "machine",
@@ -227765,8 +227680,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -228489,11 +228404,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "活動的なデッサンの間のUndoおよびredoボタン。"
-            },
             "settingCopyFromMap": {
               "t": "サイトマップ",
               "src": "machine",
@@ -228850,8 +228760,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -229574,11 +229484,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "활동적인 그림 도중 Undo와 redo 단추."
-            },
             "settingCopyFromMap": {
               "t": "본문 바로가기",
               "src": "machine",
@@ -229935,8 +229840,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -230659,11 +230564,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Atšaukti ir keisti mygtukus aktyvaus piešimo metu."
-            },
             "settingCopyFromMap": {
               "t": "Kopijuoti iš žemėlapio",
               "src": "machine",
@@ -231020,8 +230920,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 212,
-            "stale": 1,
-            "missing": 1
+            "stale": 0,
+            "missing": 2
           },
           "entries": {
             "sourceLabel": {
@@ -231744,11 +231644,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Atsaukt un pārdarīt pogas aktīvā zīmēšanas laikā."
-            },
             "settingCopyFromMap": {
               "t": "Kopēt no kartes",
               "src": "machine",
@@ -232100,8 +231995,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 216,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -232834,11 +232729,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Angre og redo knapper under aktiv tegning."
-            },
             "settingCopyFromMap": {
               "t": "Kopier fra kart",
               "src": "machine",
@@ -233200,8 +233090,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 214,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -233929,11 +233819,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Knoppen ongedaan maken en opnieuw doen tijdens actieve tekening."
-            },
             "settingCopyFromMap": {
               "t": "Kopiëren van map",
               "src": "machine",
@@ -234290,8 +234175,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -235014,11 +234899,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Cofnij i powtórz przyciski podczas aktywnego rysowania."
-            },
             "settingCopyFromMap": {
               "t": "Kopia z mapy",
               "src": "machine",
@@ -235375,8 +235255,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 216,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -236104,11 +235984,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Desfazer e refazer botões durante o desenho ativo."
-            },
             "settingCopyFromMap": {
               "t": "Cópia do mapa",
               "src": "machine",
@@ -236475,8 +236350,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 216,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -237204,11 +237079,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Desfazer e refazer os botões durante o desenho activo."
-            },
             "settingCopyFromMap": {
               "t": "Copiar do Mapa",
               "src": "machine",
@@ -237575,8 +237445,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 217,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -238314,11 +238184,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Desfaceți și refaceți butoanele în timpul desenului activ."
-            },
             "settingCopyFromMap": {
               "t": "Copiază de pe hartă",
               "src": "machine",
@@ -238680,8 +238545,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -239404,11 +239269,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Отменить и переделать кнопки во время активного рисования."
-            },
             "settingCopyFromMap": {
               "t": "Копия с карты",
               "src": "machine",
@@ -239765,8 +239625,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 214,
-            "stale": 1,
-            "missing": 2
+            "stale": 0,
+            "missing": 3
           },
           "entries": {
             "sourceLabel": {
@@ -240494,11 +240354,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Undo a redo tlačidlá počas aktívneho kreslenia."
-            },
             "settingCopyFromMap": {
               "t": "Kopírovať z mapy",
               "src": "machine",
@@ -240855,8 +240710,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -241579,11 +241434,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Razveljavi in popravi gumbe med aktivnim risanjem."
-            },
             "settingCopyFromMap": {
               "t": "Kopiraj z zemljevida",
               "src": "machine",
@@ -241940,8 +241790,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -242664,11 +242514,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Poništi i ponovi dugmad tokom aktivnog crtanja."
-            },
             "settingCopyFromMap": {
               "t": "Kopiraj sa mape",
               "src": "machine",
@@ -243025,8 +242870,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 216,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -243754,11 +243599,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Undo och redo knappar under aktiv ritning."
-            },
             "settingCopyFromMap": {
               "t": "Kopiera från Map",
               "src": "machine",
@@ -244125,8 +243965,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -244849,11 +244689,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "เลิกทําและทําอีกครั้งระหว่างการวาด"
-            },
             "settingCopyFromMap": {
               "t": "คัดลอกจากแผนที่",
               "src": "machine",
@@ -245210,8 +245045,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -245934,11 +245769,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Aktif çizim sırasında Undo ve redo düğmeleri."
-            },
             "settingCopyFromMap": {
               "t": "Map from Map",
               "src": "machine",
@@ -246295,8 +246125,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -247019,11 +246849,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "正在绘制时撤消和重做按钮 。"
-            },
             "settingCopyFromMap": {
               "t": "从地图复制",
               "src": "machine",
@@ -247380,8 +247205,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -248104,11 +247929,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Недо і червоної кнопки під час активного малюнка."
-            },
             "settingCopyFromMap": {
               "t": "Статус на сервери",
               "src": "machine",
@@ -248465,8 +248285,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 214,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -249194,11 +249014,6 @@
               "src": "machine",
               "h": "85b55bf72462"
             },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "Hủy bỏ và làm lại nút trong khi vẽ."
-            },
             "settingCopyFromMap": {
               "t": "Chép từ bản đồ",
               "src": "machine",
@@ -249555,8 +249370,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -250278,11 +250093,6 @@
               "t": "撤消/ 重做",
               "src": "machine",
               "h": "85b55bf72462"
-            },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "在作用中繪圖時取消和重做按鈕 。"
             },
             "settingCopyFromMap": {
               "t": "复制自地圖",
@@ -250640,8 +250450,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 213,
-            "stale": 1,
-            "missing": 0
+            "stale": 0,
+            "missing": 1
           },
           "entries": {
             "sourceLabel": {
@@ -251363,11 +251173,6 @@
               "t": "撤消/ 重做",
               "src": "machine",
               "h": "85b55bf72462"
-            },
-            "settingUndoAndRedoButtonsDuringActive": {
-              "src": "stale",
-              "h": "d38226ad52e7",
-              "old": "在作用中繪圖時取消和重做按鈕 。"
             },
             "settingCopyFromMap": {
               "t": "复制自地圖",
