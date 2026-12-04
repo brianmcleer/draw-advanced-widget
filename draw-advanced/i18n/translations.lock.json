@@ -3,8 +3,8 @@
   "generator": "exb-i18n-kit",
   "parts": {
     "runtime": {
-      "en": "6e0ac161074f",
-      "keys": 1216,
+      "en": "06a1a824f6d2",
+      "keys": 1282,
       "hashes": {
         "_widgetLabel": "bfa50c7a3838",
         "drawPoint": "2ebb2e049c19",
@@ -1221,20 +1221,86 @@
         "bufferAreaWillBeUsedFor": "22e60955217e",
         "sendValueToIdentifyByQuery": "8ee584be2f2c",
         "bufferAreaWillBeUsedFor2": "52fb9e5053c4",
-        "point": "f79a28423ed1"
+        "point": "f79a28423ed1",
+        "cpCurveNoVertexEdit": "eff065ca6cc5",
+        "cpPasteError": "f0b1aca82baf",
+        "cpPastedSr": "89dc189621c1",
+        "cpCopiedFrom": "f2a096162b2b",
+        "cpNothingToPasteSr": "de37f4d0c27f",
+        "cpNothingToPaste": "38207b87dddc",
+        "cpSingleSelectLayerSr": "122b20ffd487",
+        "cpSingleSelectLayerHint": "ccc7082130d1",
+        "cpMultiSelectLayerSr": "e0e95fbcad26",
+        "cpMultiSelectLayerHint": "958bec2c4ac9",
+        "cpQueryAreaError": "bf78aa2628b3",
+        "cpNoNewInArea": "e2b2cde97d69",
+        "cpAddedNTotalSr": "8eb736bf9d0a",
+        "cpAddedNTotal": "8daaad648bba",
+        "cpQueryingArea": "1562aa1b963d",
+        "cpMultiCancelled": "21afd8a838ee",
+        "cpIdentifyAddFailed": "af319bb65079",
+        "cpIdentifyProcessFailed": "26bf0d21ee3f",
+        "cpAddedFromIdentifySr": "3b4694912020",
+        "cpAddedFromIdentify": "e4a7b18a38f2",
+        "cpBuildGeometryFailed": "4fa7f7168f01",
+        "cpNothingToSend": "a10156e1c053",
+        "cpSentToMailingLabelsSr": "9dd1757e86e1",
+        "cpSentToMailingLabels": "f8a9f4871746",
+        "cpMergeError": "e10c39fbe0af",
+        "cpMergedSr": "f303d7fedd59",
+        "cpMerged": "52d2f3a98b1b",
+        "cpMergeFailed": "25a2ed6cd8ea",
+        "cpDrawLayerUnavailable": "08dfa3f05ded",
+        "cpMergeMixed": "bfa34e832c6f",
+        "cpMergeNoGeometry": "21ef32ae0284",
+        "cpMergeNeedTwo": "7a02e4821c77",
+        "cpCopiedNSr": "1438fdcd4b11",
+        "cpCopiedN": "d85b46b3635e",
+        "cpNoneSelected": "2aebea0346c0",
+        "cpNSelected": "cffc8e97c44d",
+        "cpFeatureAddedTotalSr": "946577f64cf7",
+        "cpNSelectedClickMore": "4f7b5f6cbe19",
+        "cpAlreadySelected": "5370cb138e69",
+        "cpCopyCancelled": "3b9fb97c5575",
+        "cpSelectedClickMore": "20e9d8d0708d",
+        "cpCopyError": "092324b33e76",
+        "cpCopiedFromSr": "2dbdc161b259",
+        "cpFoundSelectOne": "ff36037ec77e",
+        "cpFoundSelectToAdd": "8f6e4eaecb72",
+        "cpNoFeatureSr": "0394a130bf5a",
+        "cpNoFeature": "0fae57b04d88",
+        "cpNoFeatureFromLayerSr": "09182c186c4d",
+        "cpNoFeatureFromLayer": "5bed20d2dc3b",
+        "cpLayerUnavailable": "86780c5a28ad",
+        "cpSingleSelectActiveSr": "16a68534a3f0",
+        "cpSingleSelectHint": "d62966948982",
+        "cpMultiSelectActiveSr": "4901397bb9b8",
+        "cpMultiSelectHint": "cff57c1b307e",
+        "cpCopyModeCancelled": "4124396390f4",
+        "cpLayerSelectionCancelled": "e492f0d56ea2",
+        "cpCopySelectionCancelled": "522d85d1186e",
+        "cpSpatialSelectionCancelled": "67ba416e86d5",
+        "cpFeatureWord": "4b7615dce52c",
+        "cpDrawRectangleToSelect": "dd985001ce88",
+        "cpDrawPolygonToSelect": "330a09797bce",
+        "cpShapeRectangle": "bf945223e89c",
+        "cpShapeMultipoint": "1d6e1a69b38b",
+        "cpShapePoint": "71a7ca855f38",
+        "cpShapeLine": "264f39cab871",
+        "cpShapePolygon": "408a57716067"
       },
       "locales": {
         "ar": {
-          "file": "8636f6e25c82",
+          "file": "cb92c2c73460",
           "counts": {
-            "esri": 137,
+            "esri": 142,
             "esri-check": 9,
             "community": 0,
             "manual": 10,
             "existing": 0,
-            "machine": 1052,
+            "machine": 1053,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -6546,20 +6612,25 @@
               "t": "(يستخدم مجال التعبئة لتحديد السمات)",
               "src": "manual",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "رسم طبقة غير متاحة",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "bg": {
-          "file": "f3f519141053",
+          "file": "8fa67ba08426",
           "counts": {
-            "esri": 137,
+            "esri": 142,
             "esri-check": 11,
             "community": 0,
             "manual": 11,
             "existing": 0,
-            "machine": 1049,
+            "machine": 1050,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -11861,20 +11932,25 @@
               "t": "(буферната област ще се използва за идентификация на функция)",
               "src": "manual",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Не е наличен слой за рисуване.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "bs": {
-          "file": "665a27a1340c",
+          "file": "50b13ef4f6fc",
           "counts": {
-            "esri": 139,
+            "esri": 144,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1017,
+            "machine": 1018,
             "stale": 0,
-            "missing": 55
+            "missing": 115
           },
           "entries": {
             "drawLine": {
@@ -16961,20 +17037,25 @@
               "t": "(područje buffera će se koristiti za identifikaciju osobina)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Crtani sloj nije dostupan.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "ca": {
-          "file": "526bdbdde345",
+          "file": "f7304460a278",
           "counts": {
-            "esri": 131,
+            "esri": 136,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1069,
+            "machine": 1070,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -22321,20 +22402,25 @@
               "t": "(l' àrea de gifer s' usarà per a la identificació de característiques)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "No està disponible la capa de dibuix.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "cs": {
-          "file": "4699028ef7e8",
+          "file": "42d227cd459c",
           "counts": {
-            "esri": 137,
+            "esri": 142,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1063,
+            "machine": 1064,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -27651,20 +27737,25 @@
               "t": "(pro identifikaci funkce bude použita oblast bufferu)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Kreslicí vrstva není k dispozici.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "da": {
-          "file": "12ebdc3e4e39",
+          "file": "19cd6eb4e737",
           "counts": {
-            "esri": 131,
+            "esri": 136,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1070,
+            "machine": 1071,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -33016,20 +33107,25 @@
               "t": "(bufferområdet vil blive anvendt til identifikation af funktioner)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Tegningslag ikke tilgængeligt.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "de": {
-          "file": "903889db46b2",
+          "file": "5a6e35212fd0",
           "counts": {
-            "esri": 134,
-            "esri-check": 5,
+            "esri": 140,
+            "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1069,
+            "machine": 1070,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -38376,20 +38472,25 @@
               "t": "(Pufferbereich wird zur Merkmalsidentifikation verwendet)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Zeichnungsschicht nicht verfügbar.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "el": {
-          "file": "0bed7050a415",
+          "file": "65dbbd33e509",
           "counts": {
-            "esri": 135,
+            "esri": 140,
             "esri-check": 11,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1062,
+            "machine": 1063,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -43701,20 +43802,25 @@
               "t": "(Η περιοχή του ρυθμιστή θα χρησιμοποιηθεί για την αναγνώριση χαρακτηριστικών)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Το στρώμα σχεδίασης δεν είναι διαθέσιμο.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "es": {
-          "file": "29fc97ab1434",
+          "file": "b30d87b44232",
           "counts": {
-            "esri": 135,
+            "esri": 140,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1067,
+            "machine": 1068,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -49051,20 +49157,25 @@
               "t": "(El área de amortiguación se utilizará para la identificación de características)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "La capa de dibujo no está disponible.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "et": {
-          "file": "ebeee905b2cd",
+          "file": "6f84dc86e56b",
           "counts": {
-            "esri": 130,
-            "esri-check": 14,
+            "esri": 134,
+            "esri-check": 15,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1064,
+            "machine": 1065,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -54386,20 +54497,25 @@
               "t": "(puhverala kasutatakse tunnuse tuvastamiseks)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Joonistuskiht pole saadaval.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "fi": {
-          "file": "88fb338190e4",
+          "file": "0080e8c68a36",
           "counts": {
-            "esri": 142,
+            "esri": 147,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1060,
+            "machine": 1061,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -59701,20 +59817,25 @@
               "t": "(ominaisuuden tunnistamiseen käytetään puskurialuetta)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Piirustuskerros ei saatavilla.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "fr": {
-          "file": "c0aa231aec2f",
+          "file": "79ab365ed74b",
           "counts": {
-            "esri": 130,
+            "esri": 135,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1070,
+            "machine": 1071,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -65066,20 +65187,25 @@
               "t": "Remarque",
               "src": "machine",
               "h": "f79a28423ed1"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Couche de dessin non disponible.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "he": {
-          "file": "3bf1a3f3bd5e",
+          "file": "a527b4f759e9",
           "counts": {
-            "esri": 134,
+            "esri": 139,
             "esri-check": 12,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1062,
+            "machine": 1063,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -70391,20 +70517,25 @@
               "t": "(אזור החילוף ישמש לזיהוי תכונה)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "שכבת ציור לא זמינה.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "hr": {
-          "file": "41250a835c04",
+          "file": "e6041f34ed28",
           "counts": {
-            "esri": 139,
+            "esri": 144,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1055,
+            "machine": 1056,
             "stale": 0,
-            "missing": 17
+            "missing": 77
           },
           "entries": {
             "drawLine": {
@@ -75681,20 +75812,25 @@
               "t": "(područje buffera koristit će se za identifikaciju značajki)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Crtački sloj nije dostupan.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "hu": {
-          "file": "6be733dcb7b3",
+          "file": "b046dad8a75d",
           "counts": {
-            "esri": 137,
+            "esri": 142,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1064,
+            "machine": 1065,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -81016,20 +81152,25 @@
               "t": "(pufferterület lesz használva a funkció azonosítására)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Rajzréteg nem áll rendelkezésre.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "id": {
-          "file": "2d8fa5d4c3db",
+          "file": "ecda3fdd0f59",
           "counts": {
-            "esri": 125,
+            "esri": 130,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1075,
+            "machine": 1076,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -86406,20 +86547,25 @@
               "t": "(area penyangga akan digunakan untuk identifikasi fitur)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Lapisan gambar tidak tersedia.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "it": {
-          "file": "1184b4398858",
+          "file": "0b0da729ddfd",
           "counts": {
-            "esri": 134,
+            "esri": 139,
             "esri-check": 10,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1064,
+            "machine": 1065,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -91741,20 +91887,25 @@
               "t": "(l'area di offerta sarà utilizzata per l'identificazione delle caratteristiche)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Disegno non disponibile.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "ja": {
-          "file": "b0e8a2d6a6f4",
+          "file": "dd2321fdcbbf",
           "counts": {
-            "esri": 140,
+            "esri": 145,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1061,
+            "machine": 1062,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -97061,20 +97212,25 @@
               "t": "(バッファエリアは機能識別に使用されます)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "デッサンの層は利用できません。",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "ko": {
-          "file": "74b4429edce4",
+          "file": "ccc0c3f95b70",
           "counts": {
-            "esri": 139,
+            "esri": 144,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1061,
+            "machine": 1062,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -102381,20 +102537,25 @@
               "t": "(부퍼 지역은 특징 ID를 위해 사용될 것입니다)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "그림 층은 유효하지 않습니다.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "lt": {
-          "file": "c4176c0fb9cb",
+          "file": "20ecb0169c38",
           "counts": {
-            "esri": 139,
+            "esri": 144,
             "esri-check": 9,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1060,
+            "machine": 1061,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -107696,20 +107857,25 @@
               "t": "(Savybių identifikavimui bus naudojama buferinė zona)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Nėra piešimo sluoksnio.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "lv": {
-          "file": "21e4a8ab79e6",
+          "file": "6007d6413887",
           "counts": {
-            "esri": 139,
+            "esri": 144,
             "esri-check": 9,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1060,
+            "machine": 1061,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -113011,20 +113177,25 @@
               "t": "(pazīmju identifikācijai izmanto buferlaukumu)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Zīmēšanas slānis nav pieejams.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "no": {
-          "file": "7cffb311c536",
+          "file": "3991620a690a",
           "counts": {
-            "esri": 131,
+            "esri": 136,
             "esri-check": 9,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1068,
+            "machine": 1069,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -118366,20 +118537,25 @@
               "t": "(Bufferområde vil bli brukt til identifikasjon av funksjoner)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Tegnelaget er ikke tilgjengelig.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "nl": {
-          "file": "88d085a874c7",
+          "file": "40a0850f31f0",
           "counts": {
-            "esri": 128,
-            "esri-check": 9,
+            "esri": 132,
+            "esri-check": 10,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1071,
+            "machine": 1072,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -123736,20 +123912,25 @@
               "t": "(buffergebied wordt gebruikt voor functieidentificatie)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Tekenlaag niet beschikbaar.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "pl": {
-          "file": "8cad1916b728",
+          "file": "194752429676",
           "counts": {
-            "esri": 133,
+            "esri": 138,
             "esri-check": 14,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1061,
+            "machine": 1062,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -129056,20 +129237,25 @@
               "t": "(obszar bufora zostanie wykorzystany do identyfikacji funkcji)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Warstwa rysująca niedostępna.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "pt-br": {
-          "file": "f2f6ed1fe568",
+          "file": "6efb6a9df397",
           "counts": {
-            "esri": 134,
+            "esri": 139,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1066,
+            "machine": 1067,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -134401,20 +134587,25 @@
               "t": "(A área do buffer será usada para identificação do recurso)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Camada de desenho não disponível.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "pt-pt": {
-          "file": "fc07006f312f",
+          "file": "b1bf94fb4f7e",
           "counts": {
-            "esri": 137,
+            "esri": 142,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1066,
+            "machine": 1067,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -139746,20 +139937,25 @@
               "t": "(A área do buffer será usada para identificação de recursos)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Camada de desenho não disponível.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "ro": {
-          "file": "08840466a898",
+          "file": "79774bbff85f",
           "counts": {
-            "esri": 133,
+            "esri": 138,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1067,
+            "machine": 1068,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -145096,20 +145292,25 @@
               "t": "(zona tampon va fi utilizată pentru identificarea caracteristicilor)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Stratul de desen nu este disponibil.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "ru": {
-          "file": "c5a65190338f",
+          "file": "2fb2abeaff47",
           "counts": {
-            "esri": 139,
+            "esri": 144,
             "esri-check": 9,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1060,
+            "machine": 1061,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -150411,20 +150612,25 @@
               "t": "(буферная зона используется для идентификации характеристик)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Рисунок слоя недоступен.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "sk": {
-          "file": "5df1020f7555",
+          "file": "b3f90005260b",
           "counts": {
-            "esri": 132,
+            "esri": 137,
             "esri-check": 11,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1064,
+            "machine": 1065,
             "stale": 0,
-            "missing": 9
+            "missing": 69
           },
           "entries": {
             "drawLine": {
@@ -155746,20 +155952,25 @@
               "t": "(pre identifikáciu prvkov sa použije bufferová oblasť)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Vrchná vrstva nie je k dispozícii.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "sl": {
-          "file": "1d0ff8ee367d",
+          "file": "9be639e4dcbd",
           "counts": {
-            "esri": 144,
+            "esri": 149,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1059,
+            "machine": 1060,
             "stale": 0,
-            "missing": 9
+            "missing": 69
           },
           "entries": {
             "drawLine": {
@@ -161056,20 +161267,25 @@
               "t": "(območje bo uporabljeno za identifikacijo lastnosti)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Risalni sloj ni na voljo.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "sr": {
-          "file": "c4412440e25e",
+          "file": "b666c9407ede",
           "counts": {
-            "esri": 138,
-            "esri-check": 7,
+            "esri": 144,
+            "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1052,
+            "machine": 1053,
             "stale": 0,
-            "missing": 19
+            "missing": 79
           },
           "entries": {
             "drawLine": {
@@ -166331,20 +166547,25 @@
               "t": "(Buffer zona će se koristiti za identifikaciju značajki)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Crtani sloj nije dostupan.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "sv": {
-          "file": "6632c982cc23",
+          "file": "481e3136d55d",
           "counts": {
-            "esri": 133,
+            "esri": 138,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1067,
+            "machine": 1068,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -171681,20 +171902,25 @@
               "t": "(buffertområde kommer att användas för identifiering av funktionen)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Rita lager inte tillgängliga.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "th": {
-          "file": "ffca0ee0aa5f",
+          "file": "62706c3059fd",
           "counts": {
-            "esri": 140,
+            "esri": 145,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1061,
+            "machine": 1062,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -177001,20 +177227,25 @@
               "t": "(พื้นที่บัฟเฟอร์จะถูกใช้สําหรับการแสดงตัวของคุณสมบัติ)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "ไม่พบเลเยอร์สําหรับวาดภาพ",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "tr": {
-          "file": "84d1d0c05da6",
+          "file": "203e595245a3",
           "counts": {
-            "esri": 133,
+            "esri": 138,
             "esri-check": 15,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1060,
+            "machine": 1061,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -182316,20 +182547,25 @@
               "t": "(buffer alanı özel kimlik için kullanılacaktır)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Çizim katmanı mevcut değil.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "zh-cn": {
-          "file": "e4a73d78a1dd",
+          "file": "828396b5b7d3",
           "counts": {
-            "esri": 139,
+            "esri": 144,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1062,
+            "machine": 1063,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -187641,20 +187877,25 @@
               "t": "(缓冲区将用于特征识别)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "绘图层不可用 。",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "uk": {
-          "file": "71469a350486",
+          "file": "130cf2e926b9",
           "counts": {
-            "esri": 144,
+            "esri": 149,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1060,
+            "machine": 1061,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -192956,20 +193197,25 @@
               "t": "(біляційна зона використовується для ідентифікації функцій)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Намальовка не доступна.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "vi": {
-          "file": "7753db114227",
+          "file": "82adc81422e8",
           "counts": {
-            "esri": 139,
+            "esri": 144,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1062,
+            "machine": 1063,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -198281,20 +198527,25 @@
               "t": "( Vùng đệm sẽ được dùng để nhận diện tính năng)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "Lớp vẽ không sẵn sàng.",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "zh-hk": {
-          "file": "bd0020a05bbd",
+          "file": "4ca8915fb616",
           "counts": {
-            "esri": 141,
+            "esri": 146,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1061,
+            "machine": 1062,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -203601,20 +203852,25 @@
               "t": "(缓冲区將用於特征辨識)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "繪圖層不可用 。",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         },
         "zh-tw": {
-          "file": "bd0020a05bbd",
+          "file": "4ca8915fb616",
           "counts": {
-            "esri": 141,
+            "esri": 146,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1061,
+            "machine": 1062,
             "stale": 0,
-            "missing": 8
+            "missing": 68
           },
           "entries": {
             "drawLine": {
@@ -208921,6 +209177,11 @@
               "t": "(缓冲区將用於特征辨識)",
               "src": "machine",
               "h": "52fb9e5053c4"
+            },
+            "cpDrawLayerUnavailable": {
+              "t": "繪圖層不可用 。",
+              "src": "machine",
+              "h": "08dfa3f05ded"
             }
           }
         }

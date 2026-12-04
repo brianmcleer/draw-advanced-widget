@@ -359,3 +359,11 @@
         margin-bottom: 0;
     }
 }
+
+/* Reduced motion: no transitions or fades in the Draw panel */
+@media (prefers-reduced-motion: reduce) {
+    .widget-draw *, .widget-draw *::before, .widget-draw *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

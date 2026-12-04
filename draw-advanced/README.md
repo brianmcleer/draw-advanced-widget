@@ -6,7 +6,7 @@ An advanced drawing widget for ArcGIS Experience Builder. It builds on the work 
 - **License:** Apache-2.0
 - **Discussion, downloads, and feedback:** [Advanced Draw Widget on Esri Community](https://community.esri.com/t5/experience-builder-custom-widgets/advanced-draw-widget-improvements-import-export/ba-p/1618579)
 
-Built and tested on **ArcGIS Experience Builder Developer Edition 1.21** (ArcGIS Maps SDK for JavaScript 5.1) and still runs on 1.19 and 1.20 (Maps SDK 4.3x). Per the community thread, the earliest compatible release is Developer Edition 1.17 (Enterprise 11.5); the measurement functions use API features added in 4.32, so it will not run on versions earlier than 1.17.
+Built and tested on **ArcGIS Experience Builder Developer Edition 1.22** (ArcGIS Maps SDK for JavaScript 5.2) and still runs on 1.21 (Maps SDK 5.1) and 1.19 and 1.20 (Maps SDK 4.34 and 5.0). Per the community thread, the earliest compatible release is Developer Edition 1.17 (Enterprise 11.5); the measurement functions use API features added in 4.32, so it will not run on versions earlier than 1.17.
 
 ---
 
@@ -135,6 +135,7 @@ Please report bugs, ideas, and questions on the [Esri Community blog post](https
 
 ## Changelog
 
+- 2026-12-04 v4.10.1: Draw tab Undo and Redo hidden until there is something to undo or redo; each greys out when it can't be used. Map zooms and fades respect the reduced motion setting. Copy From Map searches can be cancelled, and its messages are translatable. README updated for Experience Builder 1.22.
 - 2026-12-03 v4.10.0: Draw tab Undo and Redo rebuilt. Always shown under the drawing buttons; each click steps back or forward one action (a shape drawn, a move or reshape, or a delete). My Drawings is not affected.
 
 - 2026-12-02 v4.9.5: Fixed Near Me type-check errors against Esri's full jimu-core types (issue #12). No change in behavior.

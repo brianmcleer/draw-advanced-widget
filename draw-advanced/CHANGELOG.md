@@ -2,6 +2,14 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 4.10.1 (2026-12-04)
+
+- Changed: the Draw tab Undo and Redo buttons are hidden again until there is something to undo or redo, as in Jeffrey Thompson's original design. Once either is possible both show, and each greys out when it can't be used. The undo history itself is unchanged.
+- Accessibility: when the computer or browser is set to reduce motion, map zooms from My Drawings jump instead of animating, and toasts, menus and panel transitions no longer fade or slide (Esri accessibility guidance).
+- Copy From Map: a search that is still running is stopped when you click again, finish a new area selection, press Cancel or Done, or close the widget. Before, a slow layer could still add results after you had moved on (Esri guidance: long work can be cancelled).
+- Copy From Map, merge, paste, Identify and Mailing Labels messages (66 strings, including the screen reader announcements) now come from the translation file instead of hard-coded English. New strings are English only until the next exb-i18n-kit sync.
+- README: built and tested on Experience Builder 1.22 (Maps SDK 5.2).
+
 ## 4.10.0 (2026-12-03)
 
 - Fixed: the Draw tab Undo and Redo buttons were hit or miss and then disappeared. They only used the sketch's own undo, which works only while a shape is still being drawn or edited, and the buttons were hidden whenever that had nothing to offer, which was most of the time.

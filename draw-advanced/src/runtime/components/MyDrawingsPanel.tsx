@@ -13,6 +13,7 @@ import SimpleLineSymbol from 'esri/symbols/SimpleLineSymbol';
 import SimpleFillSymbol from 'esri/symbols/SimpleFillSymbol';
 import TextSymbol from 'esri/symbols/TextSymbol';
 import PictureMarkerSymbol from 'esri/symbols/PictureMarkerSymbol';
+import { prefersReducedMotion } from '../lib/motion';
 import Color from 'esri/Color';
 import Font from 'esri/symbols/Font';
 import { ThemeContext } from 'jimu-theme';
@@ -6206,7 +6207,7 @@ export class MyDrawingsPanel extends React.PureComponent<MyDrawingsPanelProps, M
 
             await this.props.jimuMapView.view.goTo(
                 { target, scale },
-                { animate: true, duration: 300 }
+                { animate: !prefersReducedMotion(), duration: 300 }
             );
         } catch (err) {
             if (err?.name !== 'AbortError' && err?.name !== 'view:goto-interrupted') {
@@ -9901,7 +9902,7 @@ export class MyDrawingsPanel extends React.PureComponent<MyDrawingsPanelProps, M
 
         // Zoom to the extent
         try {
-            await jimuMapView.view.goTo(fullExtent.expand(1.1), { animate: true, duration: 800 });
+            await jimuMapView.view.goTo(fullExtent.expand(1.1), { animate: !prefersReducedMotion(), duration: 800 });
         } catch (err) {
             // Ignore if user interrupts the zoom
             console.log(err);
@@ -11801,6 +11802,7 @@ export class MyDrawingsPanel extends React.PureComponent<MyDrawingsPanelProps, M
                         }
                         if (extent) {
                             await this.props.jimuMapView.view.goTo(extent.expand(1.2), {
+                                animate: !prefersReducedMotion(),
                                 duration: 1000
                             });
                         }
@@ -18472,7 +18474,7 @@ export class MyDrawingsPanel extends React.PureComponent<MyDrawingsPanelProps, M
                                                     boxShadow: '0 4px 16px rgba(0, 0, 0, 0.12)',
                                                     padding: '4px',
                                                     zIndex: 999999,
-                                                    animation: 'dropdownFadeIn 0.15s ease'
+                                                    animation: prefersReducedMotion() ? 'none' : 'dropdownFadeIn 0.15s ease'
                                                 }}
                                                 onClick={(e) => e.stopPropagation()}
                                             >

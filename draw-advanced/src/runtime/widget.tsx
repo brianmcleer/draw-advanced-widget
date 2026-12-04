@@ -25,6 +25,7 @@ import { SymbolSelector, JimuSymbolType } from 'jimu-ui/advanced/map';
 import { InputUnit } from 'jimu-ui/advanced/style-setting-components';
 import { ColorPicker } from 'jimu-ui/basic/color-picker';
 import { isClearColor, pickerStartColor, SOLID_PRESET_COLORS } from './lib/pickerColor';
+import { prefersReducedMotion } from './lib/motion';
 import { appHasNearMe, canBeNearMeLocation, sendToNearMe, refreshNearMeAfterEdit } from './lib/nearMe';
 import { useGeodesicBuffer, fallbackBufferMeters } from './lib/bufferDistance';
 import Color from 'esri/Color';
@@ -2171,20 +2172,20 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 				this.setState({ multiCopySpatialTool: null });
 				const view = this.state.currentJimuMapView?.view;
 				if (view) view.container.style.cursor = 'copy';
-				this.announceToScreenReader('Spatial selection cancelled.');
+				this.announceToScreenReader(this.nls('cpSpatialSelectionCancelled'));
 			} else if (this.state.showCopyModePrompt) {
 				this.setState({ showCopyModePrompt: false, copyModePromptContext: null });
-				this.announceToScreenReader('Copy mode selection cancelled.');
+				this.announceToScreenReader(this.nls('cpCopySelectionCancelled'));
 			} else if (this.state.showCopyLayerDropdown) {
 				this.setState({ showCopyLayerDropdown: false, copyableLayers: [] });
-				this.announceToScreenReader('Layer selection cancelled.');
+				this.announceToScreenReader(this.nls('cpLayerSelectionCancelled'));
 			} else if (this.state.showCopyPicker) {
 				this.cancelCopyPicker();
 			} else if (this.state.copySelectionMode === 'multiple' && this.state.multiCopySelectedFeatures.length > 0) {
 				this.cancelMultiCopy();
 			} else if (this.state.copyModeActive) {
 				this.deactivateCopyMode();
-				this.announceToScreenReader('Copy mode cancelled.');
+				this.announceToScreenReader(this.nls('cpCopyModeCancelled'));
 			}
 		}
 	};
@@ -2250,18 +2251,31 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 		}
 
 		if (selectionMode === 'multiple') {
-			this.showCopyPasteToast('Click features to select them. Click Done when finished.', 'info');
-			this.announceToScreenReader('Multi-select copy mode active. Click features on the map to select them, then click Done to copy all.');
+			this.showCopyPasteToast(this.nls('cpMultiSelectHint'), 'info');
+			this.announceToScreenReader(this.nls('cpMultiSelectActiveSr'));
 		} else {
-			this.showCopyPasteToast('Click a feature on the map to copy', 'info');
-			this.announceToScreenReader('Copy mode active. Click any feature on the map to copy it to your drawings.');
+			this.showCopyPasteToast(this.nls('cpSingleSelectHint'), 'info');
+			this.announceToScreenReader(this.nls('cpSingleSelectActiveSr'));
 		}
 	};
 
 	/**
 	 * Deactivates copy mode
 	 */
+	/** Copy From Map searches run one at a time. A new click or selection, Cancel, Done or closing the widget stops the old one. */
+	private _copyAbort: AbortController | null = null;
+	private _startCopySearch = (): AbortSignal => {
+		try { this._copyAbort?.abort(); } catch { /* ignore */ }
+		this._copyAbort = new AbortController();
+		return this._copyAbort.signal;
+	};
+	private _stopCopySearch = () => {
+		try { this._copyAbort?.abort(); } catch { /* ignore */ }
+		this._copyAbort = null;
+	};
+
 	private deactivateCopyMode = () => {
+		this._stopCopySearch();
 		this.removeMultiCopyHighlights();
 		this.cleanupSpatialSelectSketch();
 		this.setState({
@@ -2289,6 +2303,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 
 		const view = this.state.currentJimuMapView?.view;
 		if (!view) return;
+		const signal = this._startCopySearch();
 
 		try {
 			const candidates: Array<{ graphic: any; layerTitle: string; geometryType: string }> = [];
@@ -2308,7 +2323,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 			if (selectedCopyLayerId) {
 				const selectedLayer = copyableLayers.find(l => l.id === selectedCopyLayerId);
 				if (!selectedLayer || !selectedLayer.layerRef) {
-					this.showCopyPasteToast('Selected layer no longer available.', 'error');
+					this.showCopyPasteToast(this.nls('cpLayerUnavailable'), 'error');
 					this.deactivateCopyMode();
 					return;
 				}
@@ -2326,7 +2341,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 						query.outFields = ['*'];
 						query.maxAllowableOffset = 0; // Full-resolution geometry
 
-						const result = await layer.queryFeatures(query);
+						const result = await layer.queryFeatures(query, { signal });
 						if (result?.features?.length > 0) {
 							for (const feature of result.features) {
 								if (feature.geometry) {
@@ -2349,7 +2364,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 							query.outFields = ['*'];
 							query.maxAllowableOffset = 0;
 
-							const result = await (sublayer as any).queryFeatures(query);
+							const result = await (sublayer as any).queryFeatures(query, { signal });
 							if (result?.features?.length > 0) {
 								for (const feature of result.features) {
 									if (feature.geometry) {
@@ -2445,7 +2460,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 								query.returnGeometry = true;
 								query.outFields = ['*'];
 								query.maxAllowableOffset = 0;
-								const result = await featureLayer.queryFeatures(query);
+								const result = await featureLayer.queryFeatures(query, { signal });
 								if (result?.features?.length > 0) {
 									candidates.push({ graphic: result.features[0], layerTitle, geometryType: geomType });
 									continue;
@@ -2470,7 +2485,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 						query.returnGeometry = true;
 						query.outFields = ['*'];
 						query.maxAllowableOffset = 0;
-						const result = await featureLayer.queryFeatures(query);
+						const result = await featureLayer.queryFeatures(query, { signal });
 						if (result?.features?.length > 0) {
 							for (const feature of result.features) {
 								if (feature.geometry) {
@@ -2495,7 +2510,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 							query.returnGeometry = true;
 							query.outFields = ['*'];
 							query.maxAllowableOffset = 0;
-							const result = await (sublayer as any).queryFeatures(query);
+							const result = await (sublayer as any).queryFeatures(query, { signal });
 							if (result?.features?.length > 0) {
 								for (const feature of result.features) {
 									if (feature.geometry) {
@@ -2522,7 +2537,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 						query.returnGeometry = true;
 						query.outFields = ['*'];
 						query.maxAllowableOffset = 0;
-						const result = await (layer as any).queryFeatures(query);
+						const result = await (layer as any).queryFeatures(query, { signal });
 						if (result?.features?.length > 0) {
 							for (const feature of result.features) {
 								if (feature.geometry) {
@@ -2535,16 +2550,19 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 				}
 			}
 
+			// A newer click, Cancel or closing the widget replaced this search
+			if (signal.aborted) return;
+
 			// Process candidates
 			if (candidates.length === 0) {
 				if (selectedCopyLayerId) {
 					const selectedLayer = copyableLayers.find(l => l.id === selectedCopyLayerId);
 					const layerName = __tc(selectedLayer?.title, "theSelectedLayer");
-					this.showCopyPasteToast(`No feature found from "${layerName}" at click location.`, 'info');
-					this.announceToScreenReader(`No feature found from ${layerName}. Try clicking on a visible feature.`);
+					this.showCopyPasteToast(this.nls('cpNoFeatureFromLayer', { layer: layerName }), 'info');
+					this.announceToScreenReader(this.nls('cpNoFeatureFromLayerSr', { layer: layerName }));
 				} else {
-					this.showCopyPasteToast('No feature found at click location.', 'info');
-					this.announceToScreenReader('No feature found. Try clicking on a visible feature.');
+					this.showCopyPasteToast(this.nls('cpNoFeature'), 'info');
+					this.announceToScreenReader(this.nls('cpNoFeatureSr'));
 				}
 			} else if (this.state.copySelectionMode === 'multiple') {
 				// MULTI-SELECT MODE: add to selection instead of pasting
@@ -2558,7 +2576,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 						// Keep copyModeActive true so we return to clicking after selection
 						copyPickerFilter: ''
 					});
-					this.announceToScreenReader(`Found ${candidates.length} features. Select which to add.`);
+					this.announceToScreenReader(this.nls('cpFoundSelectToAdd', { count: candidates.length }));
 				}
 			} else if (candidates.length === 1) {
 				// SINGLE MODE: copy and paste directly
@@ -2572,9 +2590,10 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 					copyPickerFilter: ''
 				});
 				view.container.style.cursor = 'default';
-				this.announceToScreenReader(`Found ${candidates.length} features. Select one to copy.`);
+				this.announceToScreenReader(this.nls('cpFoundSelectOne', { count: candidates.length }));
 			}
 		} catch (error) {
+			if (signal.aborted) return;
 			console.error('Error copying feature:', error);
 			this.deactivateCopyMode();
 		}
@@ -2618,7 +2637,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 		// Immediately paste the selected feature into drawings
 		try {
 			if (!this.drawLayer) {
-				this.showCopyPasteToast('Drawing layer not available.', 'error');
+				this.showCopyPasteToast(this.nls('cpDrawLayerUnavailable'), 'error');
 				return;
 			}
 
@@ -2680,8 +2699,8 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 			});
 
 			const displayName = this.getDisplayNameForGeometryType(geometryType);
-			this.showCopyPasteToast(`Copied ${displayName} from "${layerTitle}" to drawings`, 'success');
-			this.announceToScreenReader(`Copied ${displayName} from ${layerTitle} and added to drawings as ${newGraphic.attributes.name}.`);
+			this.showCopyPasteToast(this.nls('cpCopiedFrom', { shape: displayName, layer: layerTitle }), 'success');
+			this.announceToScreenReader(this.nls('cpCopiedFromSr', { shape: displayName, layer: layerTitle, name: newGraphic.attributes.name }));
 
 			// Select the new graphic
 			setTimeout(() => {
@@ -2696,8 +2715,8 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 
 		} catch (error) {
 			console.error('Error copying feature to drawings:', error);
-			this.showCopyPasteToast('Error copying feature. Please try again.', 'error');
-			this.announceToScreenReader('Error copying feature. Please try again.');
+			this.showCopyPasteToast(this.nls('cpCopyError'), 'error');
+			this.announceToScreenReader(this.nls('cpCopyError'));
 		}
 	};
 
@@ -2805,7 +2824,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 				copyPickerFilter: '',
 				copyModeActive: true // Keep copy mode active for further clicks
 			});
-			this.showCopyPasteToast(`${this.state.multiCopySelectedFeatures.length} selected. Click more features or press Done.`, 'info');
+			this.showCopyPasteToast(this.nls('cpSelectedClickMore', { count: this.state.multiCopySelectedFeatures.length }), 'info');
 			return;
 		}
 
@@ -2825,7 +2844,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 			view.container.style.cursor = 'default';
 		}
 
-		this.announceToScreenReader('Copy cancelled.');
+		this.announceToScreenReader(this.nls('cpCopyCancelled'));
 	};
 
 	// ============================================================================
@@ -2848,7 +2867,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 		});
 
 		if (isDuplicate) {
-			this.showCopyPasteToast('Feature already selected.', 'info');
+			this.showCopyPasteToast(this.nls('cpAlreadySelected'), 'info');
 			return;
 		}
 
@@ -2858,8 +2877,8 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 		const updated = [...this.state.multiCopySelectedFeatures, candidate];
 		this.setState({ multiCopySelectedFeatures: updated });
 
-		this.showCopyPasteToast(`${updated.length} feature${updated.length > 1 ? 's' : ''} selected. Click more or press Done.`, 'info');
-		this.announceToScreenReader(`Feature added. ${updated.length} total selected.`);
+		this.showCopyPasteToast(this.nls('cpNSelectedClickMore', { count: updated.length }), 'info');
+		this.announceToScreenReader(this.nls('cpFeatureAddedTotalSr', { count: updated.length }));
 	};
 
 	/**
@@ -2874,7 +2893,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 		updated.forEach(f => this.addMultiCopyHighlight(f.graphic.geometry));
 
 		this.setState({ multiCopySelectedFeatures: updated });
-		this.showCopyPasteToast(`${updated.length} feature${updated.length !== 1 ? 's' : ''} selected.`, 'info');
+		this.showCopyPasteToast(this.nls('cpNSelected', { count: updated.length }), 'info');
 	};
 
 	/**
@@ -2883,7 +2902,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 	private confirmMultiCopy = async () => {
 		const features = this.state.multiCopySelectedFeatures;
 		if (features.length === 0) {
-			this.showCopyPasteToast('No features selected.', 'info');
+			this.showCopyPasteToast(this.nls('cpNoneSelected'), 'info');
 			return;
 		}
 
@@ -2908,7 +2927,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 		}
 
 		if (!this.drawLayer) {
-			this.showCopyPasteToast('Drawing layer not available.', 'error');
+			this.showCopyPasteToast(this.nls('cpDrawLayerUnavailable'), 'error');
 			return;
 		}
 
@@ -2977,8 +2996,8 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 			drawGLLengthcheck: this.drawLayer.graphics.length > 0
 		});
 
-		this.showCopyPasteToast(`Copied ${successCount} feature${successCount !== 1 ? 's' : ''} to drawings`, 'success');
-		this.announceToScreenReader(`Copied ${successCount} features to drawings.`);
+		this.showCopyPasteToast(this.nls('cpCopiedN', { count: successCount }), 'success');
+		this.announceToScreenReader(this.nls('cpCopiedNSr', { count: successCount }));
 	};
 
 	/**
@@ -2988,7 +3007,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 		const features = this.state.multiCopySelectedFeatures;
 
 		if (features.length < 2) {
-			this.showCopyPasteToast('Select at least 2 features to merge.', 'info');
+			this.showCopyPasteToast(this.nls('cpMergeNeedTwo'), 'info');
 			return;
 		}
 
@@ -3003,13 +3022,13 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 		}
 
 		if (geomCategories.size === 0) {
-			this.showCopyPasteToast('Selected features have no geometry to merge.', 'error');
+			this.showCopyPasteToast(this.nls('cpMergeNoGeometry'), 'error');
 			return;
 		}
 
 		if (geomCategories.size > 1) {
 			const types = Array.from(geomCategories.keys()).join(', ');
-			this.showCopyPasteToast(`Cannot merge mixed types (${types}). Select same geometry type.`, 'error');
+			this.showCopyPasteToast(this.nls('cpMergeMixed', { types }), 'error');
 			return;
 		}
 
@@ -3034,7 +3053,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 		}
 
 		if (!this.drawLayer) {
-			this.showCopyPasteToast('Drawing layer not available.', 'error');
+			this.showCopyPasteToast(this.nls('cpDrawLayerUnavailable'), 'error');
 			return;
 		}
 
@@ -3082,7 +3101,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 			}
 
 			if (!mergedGeometry) {
-				this.showCopyPasteToast('Could not merge geometries.', 'error');
+				this.showCopyPasteToast(this.nls('cpMergeFailed'), 'error');
 				return;
 			}
 
@@ -3148,10 +3167,10 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 
 			const displayName = this.getDisplayNameForGeometryType(geomType);
 			this.showCopyPasteToast(
-				`Merged ${features.length} ${displayName}${features.length !== 1 ? 's' : ''} into one drawing`,
+				this.nls('cpMerged', { count: features.length }),
 				'success'
 			);
-			this.announceToScreenReader(`Merged ${features.length} features into ${mergedName}.`);
+			this.announceToScreenReader(this.nls('cpMergedSr', { count: features.length, name: mergedName }));
 
 			// Select the new graphic
 			setTimeout(() => {
@@ -3164,7 +3183,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 
 		} catch (error) {
 			console.error('Error merging features:', error);
-			this.showCopyPasteToast('Error merging features. Please try again.', 'error');
+			this.showCopyPasteToast(this.nls('cpMergeError'), 'error');
 		}
 	};
 
@@ -3316,7 +3335,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 
 
 		if (mainDrawings.length === 0) {
-			this.showCopyPasteToast('No drawings to send. Draw a shape on the map first.', 'info');
+			this.showCopyPasteToast(this.nls('cpNothingToSend'), 'info');
 			return;
 		}
 
@@ -3373,7 +3392,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 		}
 
 		if (!geometry) {
-			this.showCopyPasteToast('Could not build geometry from drawings.', 'error');
+			this.showCopyPasteToast(this.nls('cpBuildGeometryFailed'), 'error');
 			return;
 		}
 
@@ -3439,8 +3458,8 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 			detail: { geometry }
 		}));
 
-		this.showCopyPasteToast(`Sent ${label} to Mailing Labels`, 'success');
-		this.announceToScreenReader(`Drawing geometry sent to Mailing Labels widget.`);
+		this.showCopyPasteToast(this.nls('cpSentToMailingLabels', { label }), 'success');
+		this.announceToScreenReader(this.nls('cpSentToMailingLabelsSr'));
 	};
 
 	// ============================================================================
@@ -3497,7 +3516,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 		const mainDrawings = this.getMainDrawings();
 
 		if (mainDrawings.length === 0) {
-			this.showCopyPasteToast('No drawings to send. Draw a shape on the map first.', 'info');
+			this.showCopyPasteToast(this.nls('cpNothingToSend'), 'info');
 			return;
 		}
 
@@ -3546,7 +3565,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 		}
 
 		if (!rawGeometries.length) {
-			this.showCopyPasteToast('Could not build geometry from drawings.', 'error');
+			this.showCopyPasteToast(this.nls('cpBuildGeometryFailed'), 'error');
 			return;
 		}
 		MutableStoreManager.getInstance().updateStateValue(
@@ -3645,11 +3664,11 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 
 										// Show success toast
 										this.showCopyPasteToast(
-											`Added "${graphicData.attributes?.name || 'feature'}" from Identify`,
+											this.nls('cpAddedFromIdentify', { name: graphicData.attributes?.name || this.nls('cpFeatureWord') }),
 											'success'
 										);
 
-										this.announceToScreenReader(`Feature geometry added to My Drawings from Identify widget.`);
+										this.announceToScreenReader(this.nls('cpAddedFromIdentifySr'));
 									}
 						};
 
@@ -3668,15 +3687,15 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 						}
 					}).catch(error => {
 						console.error('[Draw] Error loading geometry utils:', error);
-						this.showCopyPasteToast('Failed to process geometry from Identify', 'error');
+						this.showCopyPasteToast(this.nls('cpIdentifyProcessFailed'), 'error');
 					});
 				}).catch(error => {
 					console.error('[Draw] Error loading Graphic module:', error);
-					this.showCopyPasteToast('Failed to add geometry from Identify', 'error');
+					this.showCopyPasteToast(this.nls('cpIdentifyAddFailed'), 'error');
 				});
 			} catch (error) {
 				console.error('[Draw] Error processing geometry from Identify:', error);
-				this.showCopyPasteToast('Failed to add geometry from Identify', 'error');
+				this.showCopyPasteToast(this.nls('cpIdentifyAddFailed'), 'error');
 			}
 		};
 
@@ -3792,6 +3811,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 	 * Cancel multi-copy mode
 	 */
 	private cancelMultiCopy = () => {
+		this._stopCopySearch();
 		this.removeMultiCopyHighlights();
 		this.removeCopyHighlight();
 		this.cleanupSpatialSelectSketch();
@@ -3813,8 +3833,8 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 			view.container.style.cursor = 'default';
 		}
 
-		this.showCopyPasteToast('Multi-select copy cancelled.', 'info');
-		this.announceToScreenReader('Multi-select copy cancelled.');
+		this.showCopyPasteToast(this.nls('cpMultiCancelled'), 'info');
+		this.announceToScreenReader(this.nls('cpMultiCancelled'));
 	};
 
 	/**
@@ -3916,7 +3936,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 		view.container.style.cursor = 'crosshair';
 
 		this.showCopyPasteToast(
-			tool === 'rectangle' ? 'Draw a rectangle to select features' : 'Draw a polygon to select features',
+			tool === 'rectangle' ? this.nls('cpDrawRectangleToSelect') : this.nls('cpDrawPolygonToSelect'),
 			'info'
 		);
 
@@ -3942,13 +3962,14 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 	private handleSpatialSelectionComplete = async (selectionGeometry: any) => {
 		const view = this.state.currentJimuMapView?.view;
 		if (!view) return;
+		const signal = this._startCopySearch();
 
 		// Clean up the selection shape
 		this.cleanupSpatialSelectSketch();
 		this.setState({ multiCopySpatialTool: null });
 		view.container.style.cursor = 'copy';
 
-		this.showCopyPasteToast('Querying features in selection area...', 'info');
+		this.showCopyPasteToast(this.nls('cpQueryingArea'), 'info');
 
 		const { selectedCopyLayerId, copyableLayers } = this.state;
 		const candidates: Array<{ graphic: any; layerTitle: string; geometryType: string }> = [];
@@ -3969,7 +3990,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 				// Query only the locked layer
 				const selectedLayer = copyableLayers.find(l => l.id === selectedCopyLayerId);
 				if (selectedLayer?.layerRef) {
-					const results = await this.querySingleLayerWithGeometry(selectedLayer, selectionGeometry);
+					const results = await this.querySingleLayerWithGeometry(selectedLayer, selectionGeometry, signal);
 					candidates.push(...results);
 				}
 			} else {
@@ -3988,7 +4009,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 						query.spatialRelationship = 'intersects';
 						query.returnGeometry = true;
 						query.outFields = ['*'];
-						const result = await (layer as any).queryFeatures(query);
+						const result = await (layer as any).queryFeatures(query, { signal });
 						if (result?.features?.length > 0) {
 							for (const feature of result.features) {
 								if (feature.geometry) {
@@ -4016,7 +4037,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 							query.spatialRelationship = 'intersects';
 							query.returnGeometry = true;
 							query.outFields = ['*'];
-							const result = await (sublayer as any).queryFeatures(query);
+							const result = await (sublayer as any).queryFeatures(query, { signal });
 							if (result?.features?.length > 0) {
 								for (const feature of result.features) {
 									if (feature.geometry) {
@@ -4033,6 +4054,9 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 					}
 				}
 			}
+
+			// Cancel, Done or a newer selection replaced this search
+			if (signal.aborted) return;
 
 			// Add all found features to multi-copy selection (skip duplicates)
 			let addedCount = 0;
@@ -4062,15 +4086,16 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 
 			if (addedCount > 0) {
 				const total = this.state.multiCopySelectedFeatures.length + addedCount;
-				this.showCopyPasteToast(`Added ${addedCount} feature${addedCount !== 1 ? 's' : ''}. ${total} total selected.`, 'success');
-				this.announceToScreenReader(`Added ${addedCount} features by spatial selection. ${total} total.`);
+				this.showCopyPasteToast(this.nls('cpAddedNTotal', { count: addedCount, total }), 'success');
+				this.announceToScreenReader(this.nls('cpAddedNTotalSr', { count: addedCount, total }));
 			} else {
-				this.showCopyPasteToast('No new features found in selection area.', 'info');
+				this.showCopyPasteToast(this.nls('cpNoNewInArea'), 'info');
 			}
 
 		} catch (err) {
+			if (signal.aborted) return;
 			console.error('Error in spatial selection:', err);
-			this.showCopyPasteToast('Error querying features in selection area.', 'error');
+			this.showCopyPasteToast(this.nls('cpQueryAreaError'), 'error');
 		}
 	};
 
@@ -4079,7 +4104,8 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 	 */
 	private querySingleLayerWithGeometry = async (
 		layerInfo: States['copyableLayers'][0],
-		geometry: any
+		geometry: any,
+		signal?: AbortSignal
 	): Promise<Array<{ graphic: any; layerTitle: string; geometryType: string }>> => {
 		const results: Array<{ graphic: any; layerTitle: string; geometryType: string }> = [];
 		const { layerRef, title, type } = layerInfo;
@@ -4099,7 +4125,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 				query.spatialRelationship = 'intersects';
 				query.returnGeometry = true;
 				query.outFields = ['*'];
-				const result = await queryable.queryFeatures(query);
+				const result = await queryable.queryFeatures(query, { signal });
 				if (result?.features?.length > 0) {
 					for (const feature of result.features) {
 						if (feature.geometry) {
@@ -4110,6 +4136,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 				}
 			}
 		} catch (e) {
+			if (signal?.aborted) return results;
 			console.warn(`Spatial query failed for layer "${title}":`, e);
 		}
 		return results;
@@ -4310,11 +4337,11 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 		}
 
 		if (selectionMode === 'multiple') {
-			this.showCopyPasteToast(`Click features from "${layerTitle}" to select. Click Done when finished.`, 'info');
-			this.announceToScreenReader(`Multi-select copy mode active for ${layerTitle}. Click features to select, then click Done.`);
+			this.showCopyPasteToast(this.nls('cpMultiSelectLayerHint', { layer: layerTitle }), 'info');
+			this.announceToScreenReader(this.nls('cpMultiSelectLayerSr', { layer: layerTitle }));
 		} else {
-			this.showCopyPasteToast(`Click a feature from "${layerTitle}" to copy`, 'info');
-			this.announceToScreenReader(`Copy mode active. Click a feature from ${layerTitle} to copy it to your drawings.`);
+			this.showCopyPasteToast(this.nls('cpSingleSelectLayerHint', { layer: layerTitle }), 'info');
+			this.announceToScreenReader(this.nls('cpSingleSelectLayerSr', { layer: layerTitle }));
 		}
 	};
 
@@ -4324,8 +4351,8 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 	private pasteFeature = async () => {
 		const { copiedFeature } = this.state;
 		if (!copiedFeature || !this.drawLayer) {
-			this.showCopyPasteToast('No feature to paste. Use Copy button first.', 'info');
-			this.announceToScreenReader('No feature to paste. Use Copy button first to copy a feature from the map.');
+			this.showCopyPasteToast(this.nls('cpNothingToPaste'), 'info');
+			this.announceToScreenReader(this.nls('cpNothingToPasteSr'));
 			return;
 		}
 
@@ -4396,8 +4423,8 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 
 			// Show toast and announce
 			const displayName = this.getDisplayNameForGeometryType(copiedFeature.geometryType);
-			this.showCopyPasteToast(`Copied ${displayName} from "${copiedFeature.layerTitle}" to drawings`, 'success');
-			this.announceToScreenReader(`Pasted ${displayName} as ${newGraphic.attributes.name}. Feature added to drawings.`);
+			this.showCopyPasteToast(this.nls('cpCopiedFrom', { shape: displayName, layer: copiedFeature.layerTitle }), 'success');
+			this.announceToScreenReader(this.nls('cpPastedSr', { shape: displayName, name: newGraphic.attributes.name }));
 
 			// Select the new graphic
 			setTimeout(() => {
@@ -4412,8 +4439,8 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 
 		} catch (error) {
 			console.error('Error pasting feature:', error);
-			this.showCopyPasteToast('Error pasting feature. Please try again.', 'error');
-			this.announceToScreenReader('Error pasting feature. Please try again.');
+			this.showCopyPasteToast(this.nls('cpPasteError'), 'error');
+			this.announceToScreenReader(this.nls('cpPasteError'));
 		}
 	};
 
@@ -4505,9 +4532,16 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 	private getDisplayNameForGeometryType = (geometryType: string): string => {
 		switch (geometryType) {
 			case 'extent':
-				return 'rectangle';
+			case 'rectangle':
+				return this.nls('cpShapeRectangle');
 			case 'multipoint':
-				return 'multipoint';
+				return this.nls('cpShapeMultipoint');
+			case 'point':
+				return this.nls('cpShapePoint');
+			case 'polyline':
+				return this.nls('cpShapeLine');
+			case 'polygon':
+				return this.nls('cpShapePolygon');
 			default:
 				return geometryType;
 		}
@@ -4689,6 +4723,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 	};
 
 	componentWillUnmount() {
+		this._stopCopySearch();
 		this._unmounted = true;
 		if (this._urTimer) { clearTimeout(this._urTimer); this._urTimer = null; }
 		if (this._urApplyTimer) { clearTimeout(this._urApplyTimer); this._urApplyTimer = null; }
@@ -5338,7 +5373,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 								preserveAspectRatio: false,
 								toggleToolOnClick: false
 							});
-							try { this.showCopyPasteToast('Curves can be moved, rotated, or scaled, but not vertex-edited.', 'info'); } catch { }
+							try { this.showCopyPasteToast(this.nls('cpCurveNoVertexEdit'), 'info'); } catch { }
 						} else {
 							this.sketchViewModel.update([clickedGraphic], {
 								tool: 'reshape',
@@ -9207,8 +9242,8 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 					</div>
 				</div>
 
-				{/* Undo / Redo: one step per action on the Draw tab (drawings, moves, reshapes, deletes) */}
-				{config.enableUndoRedo !== false && (
+				{/* Undo / Redo: one step per action on the Draw tab (drawings, moves, reshapes, deletes). Hidden until either is possible; each greys out on its own. */}
+				{config.enableUndoRedo !== false && (canUndo || canRedo) && (
 					<div
 						className="d-flex justify-content-center mb-1"
 						style={{ gap: '4px' }}
@@ -10148,7 +10183,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 							display: 'flex',
 							alignItems: 'center',
 							gap: '6px',
-							animation: 'fadeIn 0.2s ease-in',
+							animation: prefersReducedMotion() ? 'none' : 'fadeIn 0.2s ease-in',
 							background: this.state.copyPasteToast.type === 'success' ? '#f0fdf4' :
 								this.state.copyPasteToast.type === 'error' ? '#fef2f2' : '#eff6ff',
 							color: this.state.copyPasteToast.type === 'success' ? '#166534' :
