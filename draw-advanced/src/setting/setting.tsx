@@ -133,6 +133,8 @@ const KNOWN_CONFIG_KEYS: string[] = [
     'measurePointLabel',
     'measurePolylineLabel',
     'measurePolygonLabel',
+    'areaLabelPosition',
+    'areaLabelOffset',
     'measureCircleLabel',
     'title',
     'listMode',
@@ -1334,6 +1336,34 @@ export default class Setting extends React.PureComponent<SettingProps, SettingSt
                                         title='Template for polygon labels. Tokens: {{area}}, {{areaUnit}}, {{length}}, {{lengthUnit}}.'
                                     />
                                 </div>
+                                <div style={s.fieldRow}>
+                                    <Label style={s.fieldLabel} title={this.nls('settingAreaLabelPositionTip')}>{this.nls('settingAreaLabelPosition')}</Label>
+                                    <Select
+                                        value={config.areaLabelPosition || 'center'}
+                                        onChange={(e) => this.setConfig('areaLabelPosition', e.target.value)}
+                                        aria-label={this.nls('settingAreaLabelPosition')}
+                                        title={this.nls('settingAreaLabelPositionTip')}
+                                    >
+                                        <Option value='center'>{this.nls('settingAreaLabelCenter')}</Option>
+                                        <Option value='above'>{this.nls('settingAreaLabelAbove')}</Option>
+                                        <Option value='below'>{this.nls('settingAreaLabelBelow')}</Option>
+                                    </Select>
+                                </div>
+                                {(config.areaLabelPosition === 'above' || config.areaLabelPosition === 'below') && (
+                                    <div style={s.fieldRow}>
+                                        <Label style={s.fieldLabel} title={this.nls('settingAreaLabelOffsetTip')}>{this.nls('settingAreaLabelOffset')}</Label>
+                                        <NumericInput
+                                            value={config.areaLabelOffset ?? 20}
+                                            min={5}
+                                            max={200}
+                                            step={1}
+                                            onChange={(v) => this.setConfig('areaLabelOffset', v)}
+                                            style={{ width: '100px' }}
+                                            aria-label={this.nls('settingAreaLabelOffset')}
+                                            title={this.nls('settingAreaLabelOffsetTip')}
+                                        />
+                                    </div>
+                                )}
                                 <p style={s.sub}>
                                     {this.nls('settingTokens')} <code>{'{{length}}'}</code>, <code>{'{{lengthUnit}}'}</code>, <code>{'{{area}}'}</code>, <code>{'{{areaUnit}}'}</code>{this.nls('settingLeaveBlankToUseBuiltIn')}
                                 </p>

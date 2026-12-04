@@ -2127,6 +2127,22 @@ const Measure = forwardRef<MeasureRef, MeasureProps>((props, ref) => {
 		}
 	};
 
+	// Area label placement (setting): keep a polygon's area label off the centre so it does not
+	// sit on top of labels that are also placed at the centre, such as parcel labels.
+	// The label keeps its anchor at the centre and is shifted on screen, so it stays clear at any zoom.
+	const applyAreaLabelPlacement = (textSymbol: any, geometry: any) => {
+		try {
+			if (!textSymbol || !geometry) return;
+			if (geometry.type !== 'polygon' && geometry.type !== 'extent') return;
+			const pos = (props.config as any).areaLabelPosition;
+			if (pos !== 'above' && pos !== 'below') return;
+			const raw = Number((props.config as any).areaLabelOffset);
+			const dist = isFinite(raw) && raw > 0 ? Math.min(raw, 200) : 20;
+			textSymbol.verticalAlignment = pos === 'above' ? 'bottom' : 'top';
+			textSymbol.yoffset = pos === 'above' ? dist : -dist;
+		} catch { /* keep the default placement */ }
+	};
+
 	// Helper function to force map refresh
 	const forceMapRefresh = () => {
 		if (!currentMapView) return;
@@ -2137,18 +2153,11 @@ const Measure = forwardRef<MeasureRef, MeasureProps>((props, ref) => {
 				(currentMapView as any).redraw();
 			}
 
-			// Method 2: Toggle layer visibility briefly
-			if (drawLayer && drawLayer.visible !== undefined) {
-				const wasVisible = drawLayer.visible;
-				drawLayer.visible = false;
-				requestAnimationFrame(() => {
-					if (drawLayer) {
-						drawLayer.visible = wasVisible;
-					}
-				});
-			}
+			// The layer's visibility is never toggled here. An older version hid the layer and
+			// showed it again on the next frame; two refreshes in the same frame left the
+			// Drawn Graphics layer hidden for good (the second one remembered "hidden").
 
-			// Method 3: Force layer refresh if available
+			// Method 2: Force layer refresh if available
 			if (drawLayer && typeof (drawLayer as any).refresh === 'function') {
 				(drawLayer as any).refresh();
 			}
@@ -3804,6 +3813,7 @@ const Measure = forwardRef<MeasureRef, MeasureProps>((props, ref) => {
 					const fontOffset = textSymbol.font.size * lines
 					textSymbol.yoffset = fontOffset
 				}
+				applyAreaLabelPlacement(textSymbol, geometry)
 
 				//add halo if no halo
 				if (!textSymbol.haloSize) {
@@ -4424,6 +4434,7 @@ const Measure = forwardRef<MeasureRef, MeasureProps>((props, ref) => {
 								}
 								textSymbol.yoffset = textSymbol.font.size * lines;
 							}
+							if (!parent) applyAreaLabelPlacement(textSymbol, geometry);
 							if (!textSymbol.haloSize) {
 								textSymbol.haloSize = 2;
 								textSymbol.haloColor = 'white';

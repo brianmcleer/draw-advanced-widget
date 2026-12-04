@@ -29,6 +29,10 @@ export interface Config {
     measurePointLabel?: string
     measurePolylineLabel?: string
     measurePolygonLabel?: string
+    /** Where a polygon's area label sits: on the centre (default), or a set distance above or below it. */
+    areaLabelPosition?: 'center' | 'above' | 'below'
+    /** Distance in points for 'above' / 'below'. Default 20. */
+    areaLabelOffset?: number
     measureCircleLabel?: string
     title: string
     listMode: boolean

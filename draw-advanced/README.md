@@ -135,6 +135,7 @@ Please report bugs, ideas, and questions on the [Esri Community blog post](https
 
 ## Changelog
 
+- 2026-12-04 v4.10.2: New Area Label Position setting (center, above or below center). Fixed the Drawn Graphics layer sometimes turning itself off when measurement labels refreshed.
 - 2026-12-04 v4.10.1: Draw tab Undo and Redo hidden until there is something to undo or redo; each greys out when it can't be used. Map zooms and fades respect the reduced motion setting. Copy From Map searches can be cancelled, and its messages are translatable. README updated for Experience Builder 1.22.
 - 2026-12-03 v4.10.0: Draw tab Undo and Redo rebuilt. Always shown under the drawing buttons; each click steps back or forward one action (a shape drawn, a move or reshape, or a delete). My Drawings is not affected.
 

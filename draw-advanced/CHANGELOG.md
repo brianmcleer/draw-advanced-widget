@@ -2,6 +2,11 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 4.10.2 (2026-12-04)
+
+- Added: Area Label Position setting (Measurements section of the widget settings). Choose Center (default), Above center or Below center, with a distance in points, so a polygon's area label does not cover labels that also sit on the center, such as parcel labels. Applies to new drawings; labels can still be dragged. Requested by WrightCountyGIS on Esri Community.
+- Fixed: the Drawn Graphics layer could turn itself off, so new drawings seemed to disappear. With measurements on, the widget briefly hid and re-showed the layer to refresh labels. When two of those refreshes landed in the same frame (several labels at once, for example after an undo, redo or delete), the layer stayed hidden. The widget no longer touches the layer's visibility. Reported by Jeffrey Thompson.
+
 ## 4.10.1 (2026-12-04)
 
 - Changed: the Draw tab Undo and Redo buttons are hidden again until there is something to undo or redo, as in Jeffrey Thompson's original design. Once either is possible both show, and each greys out when it can't be used. The undo history itself is unchanged.
