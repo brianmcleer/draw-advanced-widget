@@ -5,7 +5,7 @@ An advanced drawing widget for ArcGIS Experience Builder with a full measurement
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 - **Authors:** Brian McLeer (City of Grand Junction, CO) and Jeffrey Thompson (City of Arlington, TX)
-- **Built and tested on:** ArcGIS Experience Builder Developer Edition 1.19 and 1.20
+- **Built and tested on:** ArcGIS Experience Builder Developer Edition 1.22
 - **Minimum supported:** Developer Edition 1.17 (Enterprise 11.5)
 - **Discussion, feedback, and original post:** [Advanced Draw Widget on Esri Community](https://community.esri.com/t5/experience-builder-custom-widgets/advanced-draw-widget-improvements-import-export/ba-p/1618579)
 
@@ -58,7 +58,7 @@ Or use the green **Code** button above and choose **Download ZIP**. The `draw-ad
 
 ## Requirements
 
-- ArcGIS Experience Builder Developer Edition 1.17 or later. 1.21 (Maps SDK 5.1) is the build/test target; 1.19 and 1.20 (Maps SDK 4.3x) still work.
+- ArcGIS Experience Builder Developer Edition 1.17 or later. 1.22 (Maps SDK 5.2) is the build/test target; 1.21 (Maps SDK 5.1) and 1.19 and 1.20 (Maps SDK 4.3x) still work.
 - The measurement functions use ArcGIS Maps SDK 4.32 features, so editions earlier than 1.17 are not supported.
 
 Dependencies (installed automatically, pinned in `draw-advanced/package-lock.json` and `draw-advanced/pnpm-lock.yaml`): `@mapbox/shp-write`, `shpjs`, `jszip`, `proj4`. `seamless-immutable` resolves from the jimu framework.
