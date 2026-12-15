@@ -338,11 +338,14 @@ interface BufferControlsProps {
     defaultOpacity?: number;
     defaultColor?: string;
     defaultOutlineColor?: string;
+    /** 'above' (default): label just above the buffer, no line. 'leader': corner label with a dotted line. */
+    labelStyle?: 'above' | 'leader';
 }
 
 const asExtended = (g: any) => g as ExtendedGraphic;
 
-export const BufferControls: React.FC<BufferControlsProps> = ({ jimuMapView, sketchViewModel, defaultDistance, defaultUnit, defaultOpacity, defaultColor, defaultOutlineColor }) => {
+export const BufferControls: React.FC<BufferControlsProps> = ({ jimuMapView, sketchViewModel, defaultDistance, defaultUnit, defaultOpacity, defaultColor, defaultOutlineColor, labelStyle }) => {
+    const useLeader = labelStyle === 'leader';
     const t = hooks.useTranslation(defaultMessages);
     // Checkbox state is read once at mount (not in the load effect) so the Buffer panel
     // renders open when it was left on. OFF when nothing is saved.
@@ -668,6 +671,16 @@ export const BufferControls: React.FC<BufferControlsProps> = ({ jimuMapView, ske
             const extent = geomAny.extent;
             if (!center || !extent) return center;
 
+            // Default: top edge of the buffer. The label is bottom-aligned there, so it sits
+            // just above the buffer and reads as belonging to it without a leader line.
+            if (!useLeader) {
+                return new Point({
+                    x: center.x,
+                    y: extent.ymax,
+                    spatialReference: bufferGeometry.spatialReference
+                });
+            }
+
             // NE direction vector and margin (~20% of half-extent)
             const dx = (extent.xmax - center.x);
             const dy = (extent.ymax - center.y);
@@ -683,6 +696,19 @@ export const BufferControls: React.FC<BufferControlsProps> = ({ jimuMapView, ske
             console.error('getExteriorLabelPoint failed', e);
             return null;
         }
+    };
+
+    // Text alignment that goes with the label position: above the buffer's top edge, or centred on the corner anchor.
+    const placeLabelSymbol = (sym: any, isShadow: boolean) => {
+        if (!sym) return sym;
+        sym.verticalAlignment = useLeader ? 'middle' : 'bottom';
+        sym.yoffset = useLeader ? (isShadow ? 2 : 0) : (isShadow ? 4 : 6);
+        return sym;
+    };
+
+    const removeLeader = (layer: any, parent: ExtendedGraphic) => {
+        if (parent.bufferLeaderOutline) { try { layer.remove(parent.bufferLeaderOutline); } catch { } parent.bufferLeaderOutline = null; }
+        if (parent.bufferLeader) { try { layer.remove(parent.bufferLeader); } catch { } parent.bufferLeader = null; }
     };
 
     // Smart pluralization for units
@@ -742,6 +768,7 @@ export const BufferControls: React.FC<BufferControlsProps> = ({ jimuMapView, ske
                     if (main && main.type === 'text') {
                         main.text = newText;
                         if (main.font) { main.font.size = 16; (main.font as any).weight = 'bold'; }
+                        placeLabelSymbol(main, false);
                         parent.bufferLabel.symbol = main;
                     }
 
@@ -750,14 +777,16 @@ export const BufferControls: React.FC<BufferControlsProps> = ({ jimuMapView, ske
                         if (sh && sh.type === 'text') {
                             sh.text = newText;
                             if (sh.font) { sh.font.size = 16; (sh.font as any).weight = 'bold'; }
+                            placeLabelSymbol(sh, true);
                             parent.bufferLabelShadow.symbol = sh;
                         }
                     }
                 } catch { /* no-op */ }
             }
 
-            // rebuild leader
-            try {
+            // rebuild leader (only in the 'leader' label style; otherwise drop any old one)
+            if (!useLeader) removeLeader(layer, parent);
+            if (useLeader) try {
                 const center = ('centroid' in geom) ? (geom as any).centroid : (geom as any).extent?.center;
                 if (center && parent.bufferLabel) {
                     const polyline = {
@@ -850,6 +879,7 @@ export const BufferControls: React.FC<BufferControlsProps> = ({ jimuMapView, ske
                 horizontalAlignment: 'center',
                 verticalAlignment: 'middle'
             });
+            placeLabelSymbol(shadowSymbol, true);
 
             const shadowGraphic = new Graphic({
                 geometry: labelPoint,
@@ -877,6 +907,7 @@ export const BufferControls: React.FC<BufferControlsProps> = ({ jimuMapView, ske
                 horizontalAlignment: 'center',
                 verticalAlignment: 'middle'
             });
+            placeLabelSymbol(textSymbol, false);
 
             const labelGraphic = new Graphic({
                 geometry: labelPoint,
@@ -891,8 +922,8 @@ export const BufferControls: React.FC<BufferControlsProps> = ({ jimuMapView, ske
                 }
             });
 
-            // LEADER LINE from centroid → label
-            try {
+            // LEADER LINE from centroid → label (only in the 'leader' label style)
+            if (useLeader) try {
                 const geomAny: any = bufferGeometry as any;
                 const center = (geomAny.centroid ?? geomAny.extent?.center) as any;
                 if (center) {

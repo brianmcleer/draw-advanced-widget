@@ -91,6 +91,9 @@ export interface Config {
     defaultBufferUnit?: string
     defaultBufferOpacity?: number
     defaultBufferColor?: string
+    /** Buffer label placement: 'above' (default) sits just above the buffer with no line;
+     *  'leader' is the older style, off the corner with a dotted line to the center. */
+    bufferLabelStyle?: 'above' | 'leader'
     enableUndoRedo?: boolean
     confirmBeforeClear?: boolean
 }

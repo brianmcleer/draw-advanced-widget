@@ -186,6 +186,7 @@ const KNOWN_CONFIG_KEYS: string[] = [
     'defaultBufferUnit',
     'defaultBufferOpacity',
     'defaultBufferColor',
+    'bufferLabelStyle',
     'enableUndoRedo',
     'confirmBeforeClear'
 ]
@@ -921,6 +922,19 @@ export default class Setting extends React.PureComponent<SettingProps, SettingSt
                                         />
                                         <span style={{ ...s.sub, margin: 0, flex: 1 }}>{this.nls('settingUsedWhenAUserEnables')}</span>
                                     </div>
+                                </div>
+
+                                <div style={s.fieldRow}>
+                                    <Label style={s.fieldLabel} title={this.nls('settingBufferLabelStyleTip')}>{this.nls('settingBufferLabelStyle')}</Label>
+                                    <Select
+                                        value={config.bufferLabelStyle || 'above'}
+                                        onChange={(e) => this.setConfig('bufferLabelStyle', e.target.value)}
+                                        aria-label={this.nls('settingBufferLabelStyle')}
+                                        title={this.nls('settingBufferLabelStyleTip')}
+                                    >
+                                        <Option value='above'>{this.nls('settingBufferLabelAbove')}</Option>
+                                        <Option value='leader'>{this.nls('settingBufferLabelLeader')}</Option>
+                                    </Select>
                                 </div>
                             </div>
                         )}

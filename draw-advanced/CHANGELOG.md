@@ -2,6 +2,11 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 4.10.3 (2026-12-10)
+
+- Changed: the Label Buffer button no longer draws a dotted line to the label. The label now sits just above the buffer. The older look (label off the corner with a leader line) is still available as Buffer Label Placement in the Buffer section of the widget settings. Existing leader lines are removed the next time that buffer updates.
+- Added: safety net for drawings that jump far away after an edit. If a drawing's geometry loses its spatial reference (the map then reads it as latitude/longitude), the map's spatial reference is put back after an edit, an undo or redo, and before drawings are saved. A console warning is logged when this happens so the cause can be tracked down.
+
 ## 4.10.2 (2026-12-04)
 
 - Added: Area Label Position setting (Measurements section of the widget settings). Choose Center (default), Above center or Below center, with a distance in points, so a polygon's area label does not cover labels that also sit on the center, such as parcel labels. Applies to new drawings; labels can still be dragged. Requested by WrightCountyGIS on Esri Community.

@@ -26,6 +26,7 @@ import { InputUnit } from 'jimu-ui/advanced/style-setting-components';
 import { ColorPicker } from 'jimu-ui/basic/color-picker';
 import { isClearColor, pickerStartColor, SOLID_PRESET_COLORS } from './lib/pickerColor';
 import { prefersReducedMotion } from './lib/motion';
+import { repairSpatialReference } from './lib/spatialRef';
 import { appHasNearMe, canBeNearMeLocation, sendToNearMe, refreshNearMeAfterEdit } from './lib/nearMe';
 import { useGeodesicBuffer, fallbackBufferMeters } from './lib/bufferDistance';
 import Color from 'esri/Color';
@@ -4999,6 +5000,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 				this._viewHandles.push(this.sketchViewModel.on('update', this.nearMeFollowEdit));
 				this._viewHandles.push(this.sketchViewModel.on('create', this._urTrackCreate));
 				this._viewHandles.push(this.sketchViewModel.on('update', this._urTrackEdit));
+				this._viewHandles.push(this.sketchViewModel.on('update', (evt: any) => { if (evt?.state === 'complete') this._repairLostSR(evt.graphics); }));
 
 				//console.log('✅ SketchViewModel fully initialized and ready');
 			} catch (error) {
@@ -5789,7 +5791,21 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 		}
 	};
 
+	/** Safety net: a drawing whose geometry lost its spatial reference is read as latitude/longitude and jumps far away. Put the map's back. */
+	private _repairLostSR = (graphics: any[]) => {
+		try {
+			const viewSR = this.state.currentJimuMapView?.view?.spatialReference;
+			if (!viewSR || !graphics) return;
+			for (const g of graphics) {
+				if (repairSpatialReference(g, viewSR)) {
+					console.warn('[draw-advanced] Restored a lost spatial reference on drawing', g?.attributes?.uniqueId, g?.geometry?.type);
+				}
+			}
+		} catch { /* never block an edit */ }
+	};
+
 	handleDrawingsUpdate = (updatedDrawings: Graphic[]) => {
+		this._repairLostSR(updatedDrawings as any[]);
 		// Filter to get only main drawings (exclude buffers and measurement labels)
 		const mainDrawings = updatedDrawings.filter(g =>
 			!g.attributes?.isBuffer &&
@@ -8106,6 +8122,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 			if (!g) continue;
 			const snap = e[which];
 			g.geometry = snap.geometry?.clone ? snap.geometry.clone() : snap.geometry;
+			this._repairLostSR([g]);
 			g.symbol = snap.symbol?.clone ? snap.symbol.clone() : snap.symbol;
 			if (measuring) {
 				try { this.measureRef.current.updateMeasurementsForGraphic(g); } catch { /* labels refresh later */ }
@@ -10263,6 +10280,7 @@ export default class Widget extends React.PureComponent<WidgetProps, States> {
 							defaultUnit={this.props.config?.defaultBufferUnit}
 							defaultOpacity={this.props.config?.defaultBufferOpacity}
 							defaultColor={this.props.config?.defaultBufferColor}
+							labelStyle={this.props.config?.bufferLabelStyle}
 						/>
 					)}
 				</div>
